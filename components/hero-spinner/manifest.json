@@ -1,0 +1,42 @@
+{
+  "name": "hero-spinner",
+  "version": "0.1.0",
+  "category": "heroUI-v3-derived",
+  "source": {
+    "library": "HeroUI",
+    "platform": "web",
+    "style": "classic",
+    "slug": "spinner",
+    "pin": "v3.2.9 (af303cb6fdc7ac1f4a29d5a9ba2daa0e7685af93)",
+    "licence": "Apache-2.0 \u2014 preserve licence/notices, mark modifications (upstream: NextUI Inc.)"
+  },
+  "behaviour": "native",
+  "rootKind": "element",
+  "requires": {
+    "packages": [],
+    "provider": null,
+    "components": [],
+    "tokens": [
+      "--hui-accent",
+      "--hui-danger",
+      "--hui-spinner-size",
+      "--hui-success",
+      "--hui-warning"
+    ],
+    "formulas": [],
+    "actions": []
+  },
+  "install": {
+    "order": "after foundations (--hui-* tokens) and dependencies",
+    "mode": "files (paste envelope regenerated from component.json export record)",
+    "destination": "components/hero-spinner"
+  },
+  "verification": {
+    "level": "L3",
+    "editorBuild": "newrubies start branch export 7cad473c \u2014 validation clean (informational unused-token notices only)",
+    "date": "2026-12-23",
+    "notes": "L4 runtime + L5 visual not yet complete; see registry README gaps"
+  },
+  "deviations": "See README gaps table \u2014 HeroUI-inspired with documented adaptations, not a verified upstream port",
+  "supersedes": null
+}

@@ -1,0 +1,258 @@
+{
+ "apis": {},
+ "meta": {
+  "description": "HeroUI v3.2.9-inspired visual separator with semantic orientation and decorative mode. Source pinned to af303cb6fdc7ac1f4a29d5a9ba2daa0e7685af93.",
+  "testScenarios": {
+   "Default": {
+    "isDefault": true,
+    "attributes": {
+     "orientation": "horizontal",
+     "is-decorative": false
+    }
+   },
+   "Vertical": {
+    "attributes": {
+     "orientation": "vertical",
+     "is-decorative": false
+    }
+   }
+  }
+ },
+ "name": "hero-separator",
+ "nodes": {
+  "root": {
+   "tag": "div",
+   "type": "element",
+   "attrs": {
+    "role": {
+     "type": "switch",
+     "cases": [
+      {
+       "formula": {
+        "type": "value",
+        "value": "presentation"
+       },
+       "condition": {
+        "path": [
+         "Attributes",
+         "is-decorative"
+        ],
+        "type": "path"
+       }
+      }
+     ],
+     "default": {
+      "type": "value",
+      "value": "separator"
+     }
+    },
+    "aria-orientation": {
+     "type": "switch",
+     "cases": [
+      {
+       "formula": {
+        "type": "value",
+        "value": null
+       },
+       "condition": {
+        "path": [
+         "Attributes",
+         "is-decorative"
+        ],
+        "type": "path"
+       }
+      }
+     ],
+     "default": {
+      "path": [
+       "Attributes",
+       "orientation"
+      ],
+      "type": "path"
+     }
+    }
+   },
+   "style": {
+    "flex": "0 0 auto",
+    "color": "inherit",
+    "width": "var(--hui-separator-width)",
+    "height": "var(--hui-separator-height)",
+    "display": "block",
+    "font-size": "inherit",
+    "align-self": "stretch",
+    "font-family": "inherit",
+    "font-weight": "inherit",
+    "flex-direction": "row",
+    "background-color": "var(--hui-border)"
+   },
+   "events": {},
+   "classes": {
+    "hui-separator": {
+     "formula": {
+      "type": "value",
+      "value": true
+     }
+    },
+    "hui-separator-vertical": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "orientation"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "vertical"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    },
+    "hui-separator-horizontal": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "orientation"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "horizontal"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    }
+   },
+   "children": [],
+   "customProperties": {
+    "--hui-separator-width": {
+     "syntax": {
+      "name": "length",
+      "type": "primitive"
+     },
+     "formula": {
+      "type": "switch",
+      "cases": [
+       {
+        "formula": {
+         "type": "value",
+         "value": "100%"
+        },
+        "condition": {
+         "name": "@toddle/equals",
+         "type": "function",
+         "arguments": [
+          {
+           "name": "First",
+           "formula": {
+            "path": [
+             "Attributes",
+             "orientation"
+            ],
+            "type": "path"
+           }
+          },
+          {
+           "name": "Second",
+           "formula": {
+            "type": "value",
+            "value": "horizontal"
+           }
+          }
+         ],
+         "display_name": "Equals"
+        }
+       }
+      ],
+      "default": {
+       "type": "value",
+       "value": "1px"
+      }
+     }
+    },
+    "--hui-separator-height": {
+     "syntax": {
+      "name": "length",
+      "type": "primitive"
+     },
+     "formula": {
+      "type": "switch",
+      "cases": [
+       {
+        "formula": {
+         "type": "value",
+         "value": "1px"
+        },
+        "condition": {
+         "name": "@toddle/equals",
+         "type": "function",
+         "arguments": [
+          {
+           "name": "First",
+           "formula": {
+            "path": [
+             "Attributes",
+             "orientation"
+            ],
+            "type": "path"
+           }
+          },
+          {
+           "name": "Second",
+           "formula": {
+            "type": "value",
+            "value": "horizontal"
+           }
+          }
+         ],
+         "display_name": "Equals"
+        }
+       }
+      ],
+      "default": {
+       "type": "value",
+       "value": "100%"
+      }
+     }
+    }
+   }
+  }
+ },
+ "events": [],
+ "formulas": {},
+ "variables": {},
+ "workflows": {},
+ "attributes": {
+  "orientation": {
+   "name": "orientation",
+   "testValue": "horizontal"
+  },
+  "is-decorative": {
+   "name": "is-decorative",
+   "testValue": false
+  }
+ }
+}

@@ -1,0 +1,1615 @@
+{
+ "apis": {},
+ "meta": {
+  "description": "HeroUI v3.2.9-inspired scroll container with automatic scroll-position fades, manual visibility options, vertical or horizontal overflow, and scrollbar control; source pinned to af303cb6fdc7ac1f4a29d5a9ba2daa0e7685af93.",
+  "testScenarios": {
+   "Default": {
+    "isDefault": true,
+    "attributes": {
+     "size": 40,
+     "offset": 0,
+     "aria-label": "Scrollable content",
+     "is-enabled": true,
+     "max-height": "12rem",
+     "visibility": "auto",
+     "orientation": "vertical",
+     "hide-scroll-bar": false
+    }
+   },
+   "ManualBoth": {
+    "attributes": {
+     "visibility": "both",
+     "is-enabled": false
+    }
+   },
+   "Horizontal": {
+    "attributes": {
+     "orientation": "horizontal",
+     "visibility": "auto"
+    }
+   }
+  }
+ },
+ "name": "hero-scroll-shadow",
+ "nodes": {
+  "root": {
+   "tag": "div",
+   "type": "element",
+   "attrs": {
+    "role": {
+     "type": "value",
+     "value": "region"
+    },
+    "tabindex": {
+     "type": "value",
+     "value": 0
+    },
+    "aria-label": {
+     "path": [
+      "Attributes",
+      "aria-label"
+     ],
+     "type": "path"
+    },
+    "id": {
+     "type": "path",
+     "path": [
+      "Variables",
+      "scrollId"
+     ]
+    }
+   },
+   "style": {
+    "color": "inherit",
+    "display": "block",
+    "position": "relative",
+    "font-size": "inherit",
+    "mask-image": "var(--hui-scroll-mask)",
+    "max-height": "var(--hui-scroll-max-height)",
+    "overflow-y": "auto",
+    "font-family": "inherit",
+    "font-weight": "inherit",
+    "flex-direction": "row",
+    "-webkit-mask-image": "var(--hui-scroll-mask)"
+   },
+   "events": {
+    "scroll": {
+     "actions": [
+      {
+       "type": "TriggerWorkflow",
+       "workflow": "measureScroll",
+       "parameters": {
+        "target": {
+         "formula": {
+          "path": [
+           "Event",
+           "target"
+          ],
+          "type": "path"
+         }
+        }
+       }
+      }
+     ],
+     "trigger": "scroll"
+    }
+   },
+   "classes": {
+    "hui-scroll-shadow": {
+     "formula": {
+      "type": "value",
+      "value": true
+     }
+    },
+    "hui-scroll-shadow-horizontal": {
+     "formula": {
+      "type": "function",
+      "name": "@toddle/equals",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "type": "path",
+         "path": [
+          "Attributes",
+          "orientation"
+         ]
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "horizontal"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    },
+    "hui-scroll-shadow-hide-scrollbar": {
+     "formula": {
+      "type": "path",
+      "path": [
+       "Attributes",
+       "hide-scroll-bar"
+      ]
+     }
+    }
+   },
+   "children": [
+    "contentSlot"
+   ],
+   "variants": [
+    {
+     "style": {
+      "max-height": "none",
+      "overflow-x": "auto",
+      "overflow-y": "hidden"
+     },
+     "className": "hui-scroll-shadow-horizontal"
+    },
+    {
+     "style": {
+      "scrollbar-width": "none"
+     },
+     "className": "hui-scroll-shadow-hide-scrollbar"
+    },
+    {
+     "style": {
+      "outline": "2px solid var(--hui-focus)",
+      "outline-offset": "2px"
+     },
+     "focus-visible": true
+    }
+   ],
+   "customProperties": {
+    "--hui-scroll-mask": {
+     "syntax": {
+      "name": "*",
+      "type": "primitive"
+     },
+     "formula": {
+      "name": "scrollMask",
+      "type": "apply",
+      "arguments": []
+     }
+    },
+    "--hui-scroll-max-height": {
+     "syntax": {
+      "name": "length",
+      "type": "primitive"
+     },
+     "formula": {
+      "path": [
+       "Attributes",
+       "max-height"
+      ],
+      "type": "path"
+     }
+    },
+    "--hui-scroll-shadow-size": {
+     "unit": "px",
+     "syntax": {
+      "name": "length",
+      "type": "primitive"
+     },
+     "formula": {
+      "path": [
+       "Attributes",
+       "size"
+      ],
+      "type": "path"
+     }
+    }
+   }
+  },
+  "contentSlot": {
+   "type": "slot",
+   "children": []
+  }
+ },
+ "events": [
+  {
+   "name": "onVisibilityChange"
+  }
+ ],
+ "formulas": {
+  "showBoth": {
+   "formula": {
+    "type": "or",
+    "arguments": [
+     {
+      "formula": {
+       "name": "@toddle/equals",
+       "type": "function",
+       "arguments": [
+        {
+         "name": "First",
+         "formula": {
+          "path": [
+           "Attributes",
+           "visibility"
+          ],
+          "type": "path"
+         }
+        },
+        {
+         "name": "Second",
+         "formula": {
+          "type": "value",
+          "value": "both"
+         }
+        }
+       ],
+       "display_name": "Equals"
+      }
+     },
+     {
+      "formula": {
+       "type": "and",
+       "arguments": [
+        {
+         "formula": {
+          "name": "@toddle/equals",
+          "type": "function",
+          "arguments": [
+           {
+            "name": "First",
+            "formula": {
+             "path": [
+              "Attributes",
+              "visibility"
+             ],
+             "type": "path"
+            }
+           },
+           {
+            "name": "Second",
+            "formula": {
+             "type": "value",
+             "value": "auto"
+            }
+           }
+          ],
+          "display_name": "Equals"
+         }
+        },
+        {
+         "formula": {
+          "path": [
+           "Variables",
+           "showStart"
+          ],
+          "type": "path"
+         }
+        },
+        {
+         "formula": {
+          "path": [
+           "Variables",
+           "showEnd"
+          ],
+          "type": "path"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "activeMask": {
+   "formula": {
+    "type": "switch",
+    "cases": [
+     {
+      "formula": {
+       "type": "value",
+       "value": "linear-gradient(black, black)"
+      },
+      "condition": {
+       "name": "@toddle/equals",
+       "type": "function",
+       "arguments": [
+        {
+         "name": "First",
+         "formula": {
+          "path": [
+           "Attributes",
+           "visibility"
+          ],
+          "type": "path"
+         }
+        },
+        {
+         "name": "Second",
+         "formula": {
+          "type": "value",
+          "value": "none"
+         }
+        }
+       ],
+       "display_name": "Equals"
+      }
+     }
+    ],
+    "default": {
+     "type": "switch",
+     "cases": [
+      {
+       "formula": {
+        "name": "horizontalMask",
+        "type": "apply",
+        "arguments": []
+       },
+       "condition": {
+        "name": "@toddle/equals",
+        "type": "function",
+        "arguments": [
+         {
+          "name": "First",
+          "formula": {
+           "path": [
+            "Attributes",
+            "orientation"
+           ],
+           "type": "path"
+          }
+         },
+         {
+          "name": "Second",
+          "formula": {
+           "type": "value",
+           "value": "horizontal"
+          }
+         }
+        ],
+        "display_name": "Equals"
+       }
+      }
+     ],
+     "default": {
+      "name": "verticalMask",
+      "type": "apply",
+      "arguments": []
+     }
+    }
+   }
+  },
+  "scrollMask": {
+   "formula": {
+    "type": "switch",
+    "cases": [
+     {
+      "condition": {
+       "type": "or",
+       "arguments": [
+        {
+         "formula": {
+          "type": "function",
+          "name": "@toddle/notEqual",
+          "arguments": [
+           {
+            "name": "First",
+            "formula": {
+             "type": "path",
+             "path": [
+              "Attributes",
+              "visibility"
+             ]
+            }
+           },
+           {
+            "name": "Second",
+            "formula": {
+             "type": "value",
+             "value": "auto"
+            }
+           }
+          ],
+          "display_name": "Not equal"
+         }
+        },
+        {
+         "formula": {
+          "type": "path",
+          "path": [
+           "Attributes",
+           "is-enabled"
+          ]
+         }
+        }
+       ]
+      },
+      "formula": {
+       "type": "apply",
+       "name": "activeMask",
+       "arguments": []
+      }
+     }
+    ],
+    "default": {
+     "type": "value",
+     "value": "linear-gradient(black, black)"
+    }
+   }
+  },
+  "showLeading": {
+   "formula": {
+    "type": "or",
+    "arguments": [
+     {
+      "formula": {
+       "name": "@toddle/equals",
+       "type": "function",
+       "arguments": [
+        {
+         "name": "First",
+         "formula": {
+          "path": [
+           "Attributes",
+           "visibility"
+          ],
+          "type": "path"
+         }
+        },
+        {
+         "name": "Second",
+         "formula": {
+          "type": "value",
+          "value": "top"
+         }
+        }
+       ],
+       "display_name": "Equals"
+      }
+     },
+     {
+      "formula": {
+       "name": "@toddle/equals",
+       "type": "function",
+       "arguments": [
+        {
+         "name": "First",
+         "formula": {
+          "path": [
+           "Attributes",
+           "visibility"
+          ],
+          "type": "path"
+         }
+        },
+        {
+         "name": "Second",
+         "formula": {
+          "type": "value",
+          "value": "left"
+         }
+        }
+       ],
+       "display_name": "Equals"
+      }
+     },
+     {
+      "formula": {
+       "type": "and",
+       "arguments": [
+        {
+         "formula": {
+          "name": "@toddle/equals",
+          "type": "function",
+          "arguments": [
+           {
+            "name": "First",
+            "formula": {
+             "path": [
+              "Attributes",
+              "visibility"
+             ],
+             "type": "path"
+            }
+           },
+           {
+            "name": "Second",
+            "formula": {
+             "type": "value",
+             "value": "auto"
+            }
+           }
+          ],
+          "display_name": "Equals"
+         }
+        },
+        {
+         "formula": {
+          "path": [
+           "Variables",
+           "showStart"
+          ],
+          "type": "path"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "showTrailing": {
+   "formula": {
+    "type": "or",
+    "arguments": [
+     {
+      "formula": {
+       "name": "@toddle/equals",
+       "type": "function",
+       "arguments": [
+        {
+         "name": "First",
+         "formula": {
+          "path": [
+           "Attributes",
+           "visibility"
+          ],
+          "type": "path"
+         }
+        },
+        {
+         "name": "Second",
+         "formula": {
+          "type": "value",
+          "value": "bottom"
+         }
+        }
+       ],
+       "display_name": "Equals"
+      }
+     },
+     {
+      "formula": {
+       "name": "@toddle/equals",
+       "type": "function",
+       "arguments": [
+        {
+         "name": "First",
+         "formula": {
+          "path": [
+           "Attributes",
+           "visibility"
+          ],
+          "type": "path"
+         }
+        },
+        {
+         "name": "Second",
+         "formula": {
+          "type": "value",
+          "value": "right"
+         }
+        }
+       ],
+       "display_name": "Equals"
+      }
+     },
+     {
+      "formula": {
+       "type": "and",
+       "arguments": [
+        {
+         "formula": {
+          "name": "@toddle/equals",
+          "type": "function",
+          "arguments": [
+           {
+            "name": "First",
+            "formula": {
+             "path": [
+              "Attributes",
+              "visibility"
+             ],
+             "type": "path"
+            }
+           },
+           {
+            "name": "Second",
+            "formula": {
+             "type": "value",
+             "value": "auto"
+            }
+           }
+          ],
+          "display_name": "Equals"
+         }
+        },
+        {
+         "formula": {
+          "path": [
+           "Variables",
+           "showEnd"
+          ],
+          "type": "path"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "verticalMask": {
+   "formula": {
+    "type": "switch",
+    "cases": [
+     {
+      "formula": {
+       "type": "value",
+       "value": "linear-gradient(to bottom, transparent 0, black var(--hui-scroll-shadow-size), black calc(100% - var(--hui-scroll-shadow-size)), transparent 100%)"
+      },
+      "condition": {
+       "name": "showBoth",
+       "type": "apply",
+       "arguments": []
+      }
+     }
+    ],
+    "default": {
+     "type": "switch",
+     "cases": [
+      {
+       "formula": {
+        "type": "value",
+        "value": "linear-gradient(to bottom, transparent 0, black var(--hui-scroll-shadow-size), black 100%)"
+       },
+       "condition": {
+        "name": "showLeading",
+        "type": "apply",
+        "arguments": []
+       }
+      }
+     ],
+     "default": {
+      "type": "switch",
+      "cases": [
+       {
+        "formula": {
+         "type": "value",
+         "value": "linear-gradient(to bottom, black 0, black calc(100% - var(--hui-scroll-shadow-size)), transparent 100%)"
+        },
+        "condition": {
+         "name": "showTrailing",
+         "type": "apply",
+         "arguments": []
+        }
+       }
+      ],
+      "default": {
+       "type": "value",
+       "value": "linear-gradient(black, black)"
+      }
+     }
+    }
+   }
+  },
+  "horizontalMask": {
+   "formula": {
+    "type": "switch",
+    "cases": [
+     {
+      "formula": {
+       "type": "value",
+       "value": "linear-gradient(to right, transparent 0, black var(--hui-scroll-shadow-size), black calc(100% - var(--hui-scroll-shadow-size)), transparent 100%)"
+      },
+      "condition": {
+       "name": "showBoth",
+       "type": "apply",
+       "arguments": []
+      }
+     }
+    ],
+    "default": {
+     "type": "switch",
+     "cases": [
+      {
+       "formula": {
+        "type": "value",
+        "value": "linear-gradient(to right, transparent 0, black var(--hui-scroll-shadow-size), black 100%)"
+       },
+       "condition": {
+        "name": "showLeading",
+        "type": "apply",
+        "arguments": []
+       }
+      }
+     ],
+     "default": {
+      "type": "switch",
+      "cases": [
+       {
+        "formula": {
+         "type": "value",
+         "value": "linear-gradient(to right, black 0, black calc(100% - var(--hui-scroll-shadow-size)), transparent 100%)"
+        },
+        "condition": {
+         "name": "showTrailing",
+         "type": "apply",
+         "arguments": []
+        }
+       }
+      ],
+      "default": {
+       "type": "value",
+       "value": "linear-gradient(black, black)"
+      }
+     }
+    }
+   }
+  }
+ },
+ "variables": {
+  "showEnd": {
+   "initialValue": {
+    "type": "value",
+    "value": false
+   }
+  },
+  "showStart": {
+   "initialValue": {
+    "type": "value",
+    "value": false
+   }
+  },
+  "scrollId": {
+   "initialValue": {
+    "type": "function",
+    "name": "@toddle/Id",
+    "arguments": [],
+    "display_name": "Id"
+   }
+  },
+  "lastVisibility": {
+   "initialValue": {
+    "type": "value",
+    "value": "unmeasured"
+   }
+  }
+ },
+ "workflows": {
+  "measureScroll": {
+   "parameters": [
+    {
+     "name": "target"
+    }
+   ],
+   "actions": [
+    {
+     "type": "Switch",
+     "cases": [
+      {
+       "condition": {
+        "type": "and",
+        "arguments": [
+         {
+          "formula": {
+           "type": "path",
+           "path": [
+            "Attributes",
+            "is-enabled"
+           ]
+          }
+         },
+         {
+          "formula": {
+           "type": "function",
+           "name": "@toddle/equals",
+           "arguments": [
+            {
+             "name": "First",
+             "formula": {
+              "type": "path",
+              "path": [
+               "Attributes",
+               "visibility"
+              ]
+             }
+            },
+            {
+             "name": "Second",
+             "formula": {
+              "type": "value",
+              "value": "auto"
+             }
+            }
+           ],
+           "display_name": "Equals"
+          }
+         },
+         {
+          "formula": {
+           "type": "path",
+           "path": [
+            "Parameters",
+            "target"
+           ]
+          }
+         }
+        ],
+        "label": "Automatic measurement"
+       },
+       "actions": [
+        {
+         "type": "SetVariable",
+         "variable": "showStart",
+         "data": {
+          "type": "switch",
+          "cases": [
+           {
+            "condition": {
+             "type": "function",
+             "name": "@toddle/equals",
+             "arguments": [
+              {
+               "name": "First",
+               "formula": {
+                "type": "path",
+                "path": [
+                 "Attributes",
+                 "orientation"
+                ]
+               }
+              },
+              {
+               "name": "Second",
+               "formula": {
+                "type": "value",
+                "value": "vertical"
+               }
+              }
+             ],
+             "display_name": "Equals"
+            },
+            "formula": {
+             "type": "function",
+             "name": "@toddle/greaterThan",
+             "arguments": [
+              {
+               "name": "First",
+               "formula": {
+                "type": "path",
+                "path": [
+                 "Parameters",
+                 "target",
+                 "scrollTop"
+                ]
+               }
+              },
+              {
+               "name": "Second",
+               "formula": {
+                "type": "path",
+                "path": [
+                 "Attributes",
+                 "offset"
+                ]
+               }
+              }
+             ],
+             "display_name": "Greater than"
+            }
+           }
+          ],
+          "default": {
+           "type": "function",
+           "name": "@toddle/greaterThan",
+           "arguments": [
+            {
+             "name": "First",
+             "formula": {
+              "type": "function",
+              "name": "@toddle/absolute",
+              "arguments": [
+               {
+                "formula": {
+                 "type": "path",
+                 "path": [
+                  "Parameters",
+                  "target",
+                  "scrollLeft"
+                 ]
+                },
+                "name": "Value"
+               }
+              ],
+              "display_name": "Absolute"
+             }
+            },
+            {
+             "name": "Second",
+             "formula": {
+              "type": "path",
+              "path": [
+               "Attributes",
+               "offset"
+              ]
+             }
+            }
+           ],
+           "display_name": "Greater than"
+          }
+         }
+        },
+        {
+         "type": "SetVariable",
+         "variable": "showEnd",
+         "data": {
+          "type": "switch",
+          "cases": [
+           {
+            "condition": {
+             "type": "function",
+             "name": "@toddle/equals",
+             "arguments": [
+              {
+               "name": "First",
+               "formula": {
+                "type": "path",
+                "path": [
+                 "Attributes",
+                 "orientation"
+                ]
+               }
+              },
+              {
+               "name": "Second",
+               "formula": {
+                "type": "value",
+                "value": "vertical"
+               }
+              }
+             ],
+             "display_name": "Equals"
+            },
+            "formula": {
+             "type": "function",
+             "name": "@toddle/lessThan",
+             "arguments": [
+              {
+               "name": "First",
+               "formula": {
+                "type": "function",
+                "name": "@toddle/add",
+                "arguments": [
+                 {
+                  "name": "First",
+                  "formula": {
+                   "type": "function",
+                   "name": "@toddle/add",
+                   "arguments": [
+                    {
+                     "name": "First",
+                     "formula": {
+                      "type": "path",
+                      "path": [
+                       "Parameters",
+                       "target",
+                       "scrollTop"
+                      ]
+                     }
+                    },
+                    {
+                     "name": "Second",
+                     "formula": {
+                      "type": "path",
+                      "path": [
+                       "Parameters",
+                       "target",
+                       "clientHeight"
+                      ]
+                     }
+                    }
+                   ],
+                   "display_name": "Add",
+                   "variableArguments": true
+                  }
+                 },
+                 {
+                  "name": "Second",
+                  "formula": {
+                   "type": "path",
+                   "path": [
+                    "Attributes",
+                    "offset"
+                   ]
+                  }
+                 }
+                ],
+                "display_name": "Add",
+                "variableArguments": true
+               }
+              },
+              {
+               "name": "Second",
+               "formula": {
+                "type": "function",
+                "name": "@toddle/minus",
+                "arguments": [
+                 {
+                  "name": "First",
+                  "formula": {
+                   "type": "path",
+                   "path": [
+                    "Parameters",
+                    "target",
+                    "scrollHeight"
+                   ]
+                  }
+                 },
+                 {
+                  "name": "Second",
+                  "formula": {
+                   "type": "value",
+                   "value": 1
+                  }
+                 }
+                ],
+                "display_name": "Subtract"
+               }
+              }
+             ],
+             "display_name": "Less than"
+            }
+           }
+          ],
+          "default": {
+           "type": "function",
+           "name": "@toddle/lessThan",
+           "arguments": [
+            {
+             "name": "First",
+             "formula": {
+              "type": "function",
+              "name": "@toddle/add",
+              "arguments": [
+               {
+                "name": "First",
+                "formula": {
+                 "type": "function",
+                 "name": "@toddle/add",
+                 "arguments": [
+                  {
+                   "name": "First",
+                   "formula": {
+                    "type": "function",
+                    "name": "@toddle/absolute",
+                    "arguments": [
+                     {
+                      "formula": {
+                       "type": "path",
+                       "path": [
+                        "Parameters",
+                        "target",
+                        "scrollLeft"
+                       ]
+                      },
+                      "name": "Value"
+                     }
+                    ],
+                    "display_name": "Absolute"
+                   }
+                  },
+                  {
+                   "name": "Second",
+                   "formula": {
+                    "type": "path",
+                    "path": [
+                     "Parameters",
+                     "target",
+                     "clientWidth"
+                    ]
+                   }
+                  }
+                 ],
+                 "display_name": "Add",
+                 "variableArguments": true
+                }
+               },
+               {
+                "name": "Second",
+                "formula": {
+                 "type": "path",
+                 "path": [
+                  "Attributes",
+                  "offset"
+                 ]
+                }
+               }
+              ],
+              "display_name": "Add",
+              "variableArguments": true
+             }
+            },
+            {
+             "name": "Second",
+             "formula": {
+              "type": "function",
+              "name": "@toddle/minus",
+              "arguments": [
+               {
+                "name": "First",
+                "formula": {
+                 "type": "path",
+                 "path": [
+                  "Parameters",
+                  "target",
+                  "scrollWidth"
+                 ]
+                }
+               },
+               {
+                "name": "Second",
+                "formula": {
+                 "type": "value",
+                 "value": 1
+                }
+               }
+              ],
+              "display_name": "Subtract"
+             }
+            }
+           ],
+           "display_name": "Less than"
+          }
+         }
+        },
+        {
+         "type": "Switch",
+         "cases": [
+          {
+           "condition": {
+            "type": "function",
+            "name": "@toddle/notEqual",
+            "arguments": [
+             {
+              "name": "First",
+              "formula": {
+               "type": "path",
+               "path": [
+                "Variables",
+                "lastVisibility"
+               ]
+              }
+             },
+             {
+              "name": "Second",
+              "formula": {
+               "type": "switch",
+               "cases": [
+                {
+                 "condition": {
+                  "type": "and",
+                  "arguments": [
+                   {
+                    "formula": {
+                     "type": "path",
+                     "path": [
+                      "Variables",
+                      "showStart"
+                     ]
+                    }
+                   },
+                   {
+                    "formula": {
+                     "type": "path",
+                     "path": [
+                      "Variables",
+                      "showEnd"
+                     ]
+                    }
+                   }
+                  ]
+                 },
+                 "formula": {
+                  "type": "value",
+                  "value": "both"
+                 }
+                }
+               ],
+               "default": {
+                "type": "switch",
+                "cases": [
+                 {
+                  "condition": {
+                   "type": "path",
+                   "path": [
+                    "Variables",
+                    "showStart"
+                   ]
+                  },
+                  "formula": {
+                   "type": "switch",
+                   "cases": [
+                    {
+                     "condition": {
+                      "type": "function",
+                      "name": "@toddle/equals",
+                      "arguments": [
+                       {
+                        "name": "First",
+                        "formula": {
+                         "type": "path",
+                         "path": [
+                          "Attributes",
+                          "orientation"
+                         ]
+                        }
+                       },
+                       {
+                        "name": "Second",
+                        "formula": {
+                         "type": "value",
+                         "value": "vertical"
+                        }
+                       }
+                      ],
+                      "display_name": "Equals"
+                     },
+                     "formula": {
+                      "type": "value",
+                      "value": "top"
+                     }
+                    }
+                   ],
+                   "default": {
+                    "type": "value",
+                    "value": "left"
+                   }
+                  }
+                 }
+                ],
+                "default": {
+                 "type": "switch",
+                 "cases": [
+                  {
+                   "condition": {
+                    "type": "path",
+                    "path": [
+                     "Variables",
+                     "showEnd"
+                    ]
+                   },
+                   "formula": {
+                    "type": "switch",
+                    "cases": [
+                     {
+                      "condition": {
+                       "type": "function",
+                       "name": "@toddle/equals",
+                       "arguments": [
+                        {
+                         "name": "First",
+                         "formula": {
+                          "type": "path",
+                          "path": [
+                           "Attributes",
+                           "orientation"
+                          ]
+                         }
+                        },
+                        {
+                         "name": "Second",
+                         "formula": {
+                          "type": "value",
+                          "value": "vertical"
+                         }
+                        }
+                       ],
+                       "display_name": "Equals"
+                      },
+                      "formula": {
+                       "type": "value",
+                       "value": "bottom"
+                      }
+                     }
+                    ],
+                    "default": {
+                     "type": "value",
+                     "value": "right"
+                    }
+                   }
+                  }
+                 ],
+                 "default": {
+                  "type": "value",
+                  "value": "none"
+                 }
+                }
+               }
+              }
+             }
+            ],
+            "display_name": "Not equal",
+            "label": "Visibility changed"
+           },
+           "actions": [
+            {
+             "type": "SetVariable",
+             "variable": "lastVisibility",
+             "data": {
+              "type": "switch",
+              "cases": [
+               {
+                "condition": {
+                 "type": "and",
+                 "arguments": [
+                  {
+                   "formula": {
+                    "type": "path",
+                    "path": [
+                     "Variables",
+                     "showStart"
+                    ]
+                   }
+                  },
+                  {
+                   "formula": {
+                    "type": "path",
+                    "path": [
+                     "Variables",
+                     "showEnd"
+                    ]
+                   }
+                  }
+                 ]
+                },
+                "formula": {
+                 "type": "value",
+                 "value": "both"
+                }
+               }
+              ],
+              "default": {
+               "type": "switch",
+               "cases": [
+                {
+                 "condition": {
+                  "type": "path",
+                  "path": [
+                   "Variables",
+                   "showStart"
+                  ]
+                 },
+                 "formula": {
+                  "type": "switch",
+                  "cases": [
+                   {
+                    "condition": {
+                     "type": "function",
+                     "name": "@toddle/equals",
+                     "arguments": [
+                      {
+                       "name": "First",
+                       "formula": {
+                        "type": "path",
+                        "path": [
+                         "Attributes",
+                         "orientation"
+                        ]
+                       }
+                      },
+                      {
+                       "name": "Second",
+                       "formula": {
+                        "type": "value",
+                        "value": "vertical"
+                       }
+                      }
+                     ],
+                     "display_name": "Equals"
+                    },
+                    "formula": {
+                     "type": "value",
+                     "value": "top"
+                    }
+                   }
+                  ],
+                  "default": {
+                   "type": "value",
+                   "value": "left"
+                  }
+                 }
+                }
+               ],
+               "default": {
+                "type": "switch",
+                "cases": [
+                 {
+                  "condition": {
+                   "type": "path",
+                   "path": [
+                    "Variables",
+                    "showEnd"
+                   ]
+                  },
+                  "formula": {
+                   "type": "switch",
+                   "cases": [
+                    {
+                     "condition": {
+                      "type": "function",
+                      "name": "@toddle/equals",
+                      "arguments": [
+                       {
+                        "name": "First",
+                        "formula": {
+                         "type": "path",
+                         "path": [
+                          "Attributes",
+                          "orientation"
+                         ]
+                        }
+                       },
+                       {
+                        "name": "Second",
+                        "formula": {
+                         "type": "value",
+                         "value": "vertical"
+                        }
+                       }
+                      ],
+                      "display_name": "Equals"
+                     },
+                     "formula": {
+                      "type": "value",
+                      "value": "bottom"
+                     }
+                    }
+                   ],
+                   "default": {
+                    "type": "value",
+                    "value": "right"
+                   }
+                  }
+                 }
+                ],
+                "default": {
+                 "type": "value",
+                 "value": "none"
+                }
+               }
+              }
+             }
+            },
+            {
+             "type": "TriggerEvent",
+             "event": "onVisibilityChange",
+             "data": {
+              "type": "path",
+              "path": [
+               "Variables",
+               "lastVisibility"
+              ]
+             }
+            }
+           ]
+          }
+         ],
+         "default": {
+          "actions": []
+         }
+        }
+       ]
+      }
+     ],
+     "default": {
+      "actions": []
+     }
+    }
+   ]
+  }
+ },
+ "attributes": {
+  "size": {
+   "name": "size",
+   "testValue": 40
+  },
+  "offset": {
+   "name": "offset",
+   "testValue": 0
+  },
+  "aria-label": {
+   "name": "aria-label",
+   "testValue": "Scrollable content"
+  },
+  "is-enabled": {
+   "name": "is-enabled",
+   "testValue": true
+  },
+  "max-height": {
+   "name": "max-height",
+   "testValue": "12rem"
+  },
+  "visibility": {
+   "name": "visibility",
+   "testValue": "auto"
+  },
+  "orientation": {
+   "name": "orientation",
+   "testValue": "vertical"
+  },
+  "hide-scroll-bar": {
+   "name": "hide-scroll-bar",
+   "testValue": false
+  }
+ },
+ "onLoad": {
+  "actions": [
+   {
+    "name": "observeScrollShadow",
+    "version": 2,
+    "arguments": [
+     {
+      "name": "id",
+      "formula": {
+       "type": "path",
+       "path": [
+        "Variables",
+        "scrollId"
+       ]
+      }
+     }
+    ],
+    "events": {
+     "measure": {
+      "actions": [
+       {
+        "type": "TriggerWorkflow",
+        "workflow": "measureScroll",
+        "parameters": {
+         "target": {
+          "formula": {
+           "type": "path",
+           "path": [
+            "Event"
+           ]
+          }
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "trigger": "Load"
+ },
+ "onAttributeChange": {
+  "actions": [
+   {
+    "type": "TriggerWorkflow",
+    "workflow": "measureScroll",
+    "parameters": {
+     "target": {
+      "formula": {
+       "type": "function",
+       "name": "@toddle/getElementById",
+       "arguments": [
+        {
+         "formula": {
+          "type": "path",
+          "path": [
+           "Variables",
+           "scrollId"
+          ]
+         },
+         "name": "Id"
+        }
+       ],
+       "display_name": "Get element by id"
+      }
+     }
+    }
+   }
+  ],
+  "trigger": "Attribute change"
+ }
+}

@@ -1,0 +1,318 @@
+{
+ "apis": {},
+ "meta": {
+  "description": "HeroUI v3.2.9-inspired semantic link with optional external-link indicator, focus treatment, and reduced-motion support; source pinned to af303cb6fdc7ac1f4a29d5a9ba2daa0e7685af93.",
+  "testScenarios": {
+   "Default": {
+    "isDefault": true,
+    "attributes": {
+     "href": "#",
+     "target": "_self",
+     "is-disabled": false,
+     "show-external-icon": false
+    }
+   },
+   "External": {
+    "attributes": {
+     "href": "https://heroui.com",
+     "target": "_blank",
+     "is-disabled": false,
+     "show-external-icon": true
+    }
+   }
+  }
+ },
+ "name": "hero-link",
+ "nodes": {
+  "root": {
+   "tag": "a",
+   "type": "element",
+   "attrs": {
+    "rel": {
+     "type": "switch",
+     "cases": [
+      {
+       "formula": {
+        "type": "value",
+        "value": "noopener noreferrer"
+       },
+       "condition": {
+        "name": "@toddle/equals",
+        "type": "function",
+        "arguments": [
+         {
+          "name": "First",
+          "formula": {
+           "path": [
+            "Attributes",
+            "target"
+           ],
+           "type": "path"
+          }
+         },
+         {
+          "name": "Second",
+          "formula": {
+           "type": "value",
+           "value": "_blank"
+          }
+         }
+        ],
+        "display_name": "Equals"
+       }
+      }
+     ],
+     "default": {
+      "type": "value",
+      "value": null
+     }
+    },
+    "href": {
+     "type": "switch",
+     "cases": [
+      {
+       "formula": {
+        "type": "value",
+        "value": null
+       },
+       "condition": {
+        "path": [
+         "Attributes",
+         "is-disabled"
+        ],
+        "type": "path"
+       }
+      }
+     ],
+     "default": {
+      "path": [
+       "Attributes",
+       "href"
+      ],
+      "type": "path"
+     }
+    },
+    "target": {
+     "path": [
+      "Attributes",
+      "target"
+     ],
+     "type": "path"
+    },
+    "tabindex": {
+     "type": "switch",
+     "cases": [
+      {
+       "formula": {
+        "type": "value",
+        "value": -1
+       },
+       "condition": {
+        "path": [
+         "Attributes",
+         "is-disabled"
+        ],
+        "type": "path"
+       }
+      }
+     ],
+     "default": {
+      "type": "value",
+      "value": null
+     }
+    },
+    "aria-disabled": {
+     "type": "switch",
+     "cases": [
+      {
+       "formula": {
+        "type": "value",
+        "value": "true"
+       },
+       "condition": {
+        "path": [
+         "Attributes",
+         "is-disabled"
+        ],
+        "type": "path"
+       }
+      }
+     ],
+     "default": {
+      "type": "value",
+      "value": null
+     }
+    }
+   },
+   "style": {
+    "gap": "0.25em",
+    "color": "var(--hui-accent-hover)",
+    "width": "fit-content",
+    "cursor": "pointer",
+    "display": "inline-flex",
+    "font-size": "inherit",
+    "transition": "color 100ms var(--hui-ease-smooth), text-decoration-color 150ms var(--hui-ease-smooth)",
+    "align-items": "center",
+    "font-family": "inherit",
+    "font-weight": "500",
+    "flex-direction": "row",
+    "text-decoration": "none",
+    "text-underline-offset": "0.25rem"
+   },
+   "events": {
+    "click": {
+     "actions": [
+      {
+       "type": "Switch",
+       "cases": [
+        {
+         "actions": [
+          {
+           "name": "@toddle/preventDefault",
+           "type": "Custom",
+           "label": "Prevent default",
+           "arguments": []
+          }
+         ],
+         "condition": {
+          "path": [
+           "Attributes",
+           "is-disabled"
+          ],
+          "type": "path",
+          "label": "Disabled"
+         }
+        }
+       ],
+       "default": {
+        "actions": []
+       }
+      }
+     ],
+     "trigger": "click"
+    }
+   },
+   "classes": {
+    "hui-link": {
+     "formula": {
+      "type": "value",
+      "value": true
+     }
+    },
+    "hui-link-disabled": {
+     "formula": {
+      "path": [
+       "Attributes",
+       "is-disabled"
+      ],
+      "type": "path"
+     }
+    }
+   },
+   "children": [
+    "linkContent",
+    "externalIcon"
+   ],
+   "variants": [
+    {
+     "style": {
+      "color": "var(--hui-muted)",
+      "cursor": "not-allowed",
+      "text-decoration": "none"
+     },
+     "className": "hui-link-disabled"
+    },
+    {
+     "hover": true,
+     "style": {
+      "color": "var(--hui-link-hover)",
+      "text-decoration": "underline"
+     }
+    },
+    {
+     "style": {
+      "outline": "2px solid var(--hui-focus)",
+      "border-radius": "0.25rem",
+      "outline-offset": "2px"
+     },
+     "focus-visible": true
+    },
+    {
+     "style": {
+      "transition-duration": "1ms"
+     },
+     "mediaQuery": {
+      "prefers-reduced-motion": "reduce"
+     }
+    }
+   ],
+   "animations": {},
+   "customProperties": {}
+  },
+  "linkContent": {
+   "type": "slot",
+   "children": []
+  },
+  "externalIcon": {
+   "tag": "span",
+   "type": "element",
+   "attrs": {
+    "aria-hidden": {
+     "type": "value",
+     "value": "true"
+    }
+   },
+   "style": {
+    "color": "inherit",
+    "display": "inline-flex",
+    "opacity": "0.7",
+    "font-size": "0.75em",
+    "font-family": "inherit",
+    "font-weight": "inherit",
+    "line-height": "1",
+    "flex-direction": "row"
+   },
+   "events": {},
+   "classes": {},
+   "children": [
+    "externalIconText"
+   ],
+   "condition": {
+    "path": [
+     "Attributes",
+     "show-external-icon"
+    ],
+    "type": "path"
+   }
+  },
+  "externalIconText": {
+   "type": "text",
+   "value": {
+    "type": "value",
+    "value": "\u2197"
+   }
+  }
+ },
+ "events": [],
+ "formulas": {},
+ "variables": {},
+ "workflows": {},
+ "attributes": {
+  "href": {
+   "name": "href",
+   "testValue": "#"
+  },
+  "target": {
+   "name": "target",
+   "testValue": "_self"
+  },
+  "is-disabled": {
+   "name": "is-disabled",
+   "testValue": false
+  },
+  "show-external-icon": {
+   "name": "show-external-icon",
+   "testValue": false
+  }
+ }
+}

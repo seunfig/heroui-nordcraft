@@ -1,0 +1,148 @@
+{
+ "apis": {},
+ "meta": {
+  "description": "HeroUI v3.2.9-inspired labelled toolbar container for grouped controls, with horizontal and vertical layouts and optional attached surface styling; source pinned to af303cb6fdc7ac1f4a29d5a9ba2daa0e7685af93.",
+  "testScenarios": {
+   "Default": {
+    "isDefault": true,
+    "attributes": {
+     "aria-label": "Formatting options",
+     "is-attached": false,
+     "orientation": "horizontal"
+    }
+   },
+   "Vertical": {
+    "attributes": {
+     "aria-label": "Editor tools",
+     "is-attached": true,
+     "orientation": "vertical"
+    }
+   }
+  }
+ },
+ "name": "hero-toolbar",
+ "nodes": {
+  "root": {
+   "tag": "div",
+   "type": "element",
+   "attrs": {
+    "role": {
+     "type": "value",
+     "value": "toolbar"
+    },
+    "aria-label": {
+     "path": [
+      "Attributes",
+      "aria-label"
+     ],
+     "type": "path"
+    },
+    "aria-orientation": {
+     "path": [
+      "Attributes",
+      "orientation"
+     ],
+     "type": "path"
+    }
+   },
+   "style": {
+    "gap": "0.5rem",
+    "color": "var(--hui-foreground)",
+    "width": "fit-content",
+    "display": "inline-flex",
+    "font-size": "inherit",
+    "align-items": "center",
+    "font-family": "inherit",
+    "font-weight": "inherit",
+    "flex-direction": "row"
+   },
+   "events": {},
+   "classes": {
+    "hui-toolbar": {
+     "formula": {
+      "type": "value",
+      "value": true
+     }
+    },
+    "hui-toolbar-attached": {
+     "formula": {
+      "path": [
+       "Attributes",
+       "is-attached"
+      ],
+      "type": "path"
+     }
+    },
+    "hui-toolbar-vertical": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "orientation"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "vertical"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    }
+   },
+   "children": [
+    "contentSlot"
+   ],
+   "variants": [
+    {
+     "style": {
+      "align-items": "flex-start",
+      "flex-direction": "column"
+     },
+     "className": "hui-toolbar-vertical"
+    },
+    {
+     "style": {
+      "padding": "0.25rem",
+      "background": "var(--hui-surface)",
+      "box-shadow": "var(--hui-overlay-shadow)",
+      "border-radius": "var(--hui-radius)"
+     },
+     "className": "hui-toolbar-attached"
+    }
+   ]
+  },
+  "contentSlot": {
+   "type": "slot",
+   "children": []
+  }
+ },
+ "events": [],
+ "formulas": {},
+ "variables": {},
+ "workflows": {},
+ "attributes": {
+  "aria-label": {
+   "name": "aria-label",
+   "testValue": "Formatting options"
+  },
+  "is-attached": {
+   "name": "is-attached",
+   "testValue": false
+  },
+  "orientation": {
+   "name": "orientation",
+   "testValue": "horizontal"
+  }
+ }
+}

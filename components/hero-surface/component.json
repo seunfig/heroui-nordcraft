@@ -1,0 +1,269 @@
+{
+ "apis": {},
+ "meta": {
+  "description": "Reusable HeroUI v3.2.9-inspired surface container with semantic surface variants and a default content slot. Source pinned to af303cb6fdc7ac1f4a29d5a9ba2daa0e7685af93.",
+  "testScenarios": {
+   "Raised": {
+    "attributes": {
+     "padding": "lg",
+     "variant": "raised"
+    }
+   },
+   "Default": {
+    "isDefault": true,
+    "attributes": {
+     "padding": "md",
+     "variant": "default"
+    }
+   }
+  }
+ },
+ "name": "hero-surface",
+ "nodes": {
+  "root": {
+   "tag": "div",
+   "type": "element",
+   "attrs": {},
+   "style": {
+    "color": "var(--hui-foreground)",
+    "display": "block",
+    "padding": "1rem",
+    "font-size": "inherit",
+    "box-shadow": "none",
+    "box-sizing": "border-box",
+    "font-family": "inherit",
+    "font-weight": "inherit",
+    "border-radius": "var(--hui-radius)",
+    "flex-direction": "row",
+    "background-color": "var(--hui-surface)"
+   },
+   "events": {},
+   "classes": {
+    "hui-surface": {
+     "formula": {
+      "type": "value",
+      "value": true
+     }
+    },
+    "hui-surface-muted": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "variant"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "muted"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    },
+    "hui-surface-raised": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "variant"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "raised"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    },
+    "hui-surface-bordered": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "variant"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "bordered"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    },
+    "hui-surface-padding-lg": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "padding"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "lg"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    },
+    "hui-surface-padding-md": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "padding"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "md"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    },
+    "hui-surface-padding-sm": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "padding"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "sm"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    }
+   },
+   "children": [
+    "contentSlot"
+   ],
+   "variants": [
+    {
+     "style": {
+      "border": "1px solid var(--hui-border)"
+     },
+     "className": "hui-surface-bordered"
+    },
+    {
+     "style": {
+      "box-shadow": "none"
+     },
+     "className": "hui-surface-raised"
+    },
+    {
+     "style": {
+      "background-color": "var(--hui-background-secondary)"
+     },
+     "className": "hui-surface-muted"
+    },
+    {
+     "style": {
+      "padding": "0.5rem"
+     },
+     "className": "hui-surface-padding-sm"
+    },
+    {
+     "style": {
+      "padding": "1rem"
+     },
+     "className": "hui-surface-padding-md"
+    },
+    {
+     "style": {
+      "padding": "1.5rem"
+     },
+     "className": "hui-surface-padding-lg"
+    }
+   ],
+   "animations": {},
+   "customProperties": {}
+  },
+  "contentSlot": {
+   "name": "content",
+   "type": "slot",
+   "children": []
+  }
+ },
+ "events": [],
+ "formulas": {},
+ "variables": {},
+ "workflows": {},
+ "attributes": {
+  "padding": {
+   "name": "padding",
+   "testValue": "md"
+  },
+  "variant": {
+   "name": "variant",
+   "testValue": "default"
+  }
+ }
+}

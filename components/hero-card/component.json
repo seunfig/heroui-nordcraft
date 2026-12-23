@@ -1,0 +1,266 @@
+{
+ "apis": {},
+ "meta": {
+  "description": "HeroUI v3.2.9-inspired card container with semantic surface variants and header, content, and footer slots; source pinned to af303cb6fdc7ac1f4a29d5a9ba2daa0e7685af93.",
+  "testScenarios": {
+   "Default": {
+    "isDefault": true,
+    "attributes": {
+     "variant": "default"
+    }
+   },
+   "Secondary": {
+    "attributes": {
+     "variant": "secondary"
+    }
+   }
+  }
+ },
+ "name": "hero-card",
+ "nodes": {
+  "root": {
+   "tag": "article",
+   "type": "element",
+   "attrs": {},
+   "style": {
+    "gap": "0.75rem",
+    "color": "var(--hui-foreground)",
+    "display": "flex",
+    "padding": "1rem",
+    "font-size": "inherit",
+    "background": "var(--hui-surface)",
+    "box-shadow": "var(--hui-surface-shadow)",
+    "box-sizing": "border-box",
+    "font-family": "inherit",
+    "font-weight": "inherit",
+    "border-radius": "min(32px, var(--hui-radius))",
+    "flex-direction": "column"
+   },
+   "events": {},
+   "classes": {
+    "hui-card": {
+     "formula": {
+      "type": "value",
+      "value": true
+     }
+    },
+    "hui-card-default": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "variant"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "default"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    },
+    "hui-card-tertiary": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "variant"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "tertiary"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    },
+    "hui-card-secondary": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "variant"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "secondary"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    },
+    "hui-card-transparent": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "variant"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "transparent"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    }
+   },
+   "children": [
+    "headerWrap",
+    "contentWrap",
+    "footerWrap"
+   ],
+   "variants": [
+    {
+     "style": {
+      "background": "transparent",
+      "box-shadow": "none"
+     },
+     "className": "hui-card-transparent"
+    },
+    {
+     "style": {
+      "background": "var(--hui-background-secondary)",
+      "box-shadow": "none"
+     },
+     "className": "hui-card-secondary"
+    },
+    {
+     "style": {
+      "background": "var(--hui-background-tertiary)",
+      "box-shadow": "none"
+     },
+     "className": "hui-card-tertiary"
+    }
+   ],
+   "animations": {},
+   "customProperties": {}
+  },
+  "footerSlot": {
+   "name": "footer",
+   "type": "slot",
+   "children": []
+  },
+  "footerWrap": {
+   "tag": "footer",
+   "type": "element",
+   "attrs": {},
+   "style": {
+    "color": "inherit",
+    "display": "flex",
+    "font-size": "inherit",
+    "align-items": "center",
+    "font-family": "inherit",
+    "font-weight": "inherit",
+    "flex-direction": "row"
+   },
+   "events": {},
+   "classes": {},
+   "children": [
+    "footerSlot"
+   ]
+  },
+  "headerSlot": {
+   "name": "header",
+   "type": "slot",
+   "children": []
+  },
+  "headerWrap": {
+   "tag": "header",
+   "type": "element",
+   "attrs": {},
+   "style": {
+    "color": "inherit",
+    "display": "flex",
+    "font-size": "inherit",
+    "font-family": "inherit",
+    "font-weight": "inherit",
+    "flex-direction": "column"
+   },
+   "events": {},
+   "classes": {},
+   "children": [
+    "headerSlot"
+   ]
+  },
+  "contentSlot": {
+   "name": "content",
+   "type": "slot",
+   "children": []
+  },
+  "contentWrap": {
+   "tag": "div",
+   "type": "element",
+   "attrs": {},
+   "style": {
+    "gap": "0.25rem",
+    "flex": "1",
+    "color": "inherit",
+    "display": "flex",
+    "font-size": "inherit",
+    "font-family": "inherit",
+    "font-weight": "inherit",
+    "flex-direction": "column"
+   },
+   "events": {},
+   "classes": {},
+   "children": [
+    "contentSlot"
+   ]
+  }
+ },
+ "events": [],
+ "formulas": {},
+ "variables": {},
+ "workflows": {},
+ "attributes": {
+  "variant": {
+   "name": "variant",
+   "testValue": "default"
+  }
+ }
+}

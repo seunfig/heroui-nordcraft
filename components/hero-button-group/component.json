@@ -1,0 +1,139 @@
+{
+ "apis": {},
+ "meta": {
+  "description": "HeroUI v3.2.9-inspired semantic button group with horizontal and vertical layouts, sizing support, and a default composition slot; source pinned to af303cb6fdc7ac1f4a29d5a9ba2daa0e7685af93.",
+  "testScenarios": {
+   "Default": {
+    "isDefault": true,
+    "attributes": {
+     "aria-label": "Actions",
+     "full-width": false,
+     "orientation": "horizontal"
+    }
+   },
+   "Vertical": {
+    "attributes": {
+     "aria-label": "View options",
+     "full-width": false,
+     "orientation": "vertical"
+    }
+   }
+  }
+ },
+ "name": "hero-button-group",
+ "nodes": {
+  "root": {
+   "tag": "div",
+   "type": "element",
+   "attrs": {
+    "role": {
+     "type": "value",
+     "value": "group"
+    },
+    "aria-label": {
+     "path": [
+      "Attributes",
+      "aria-label"
+     ],
+     "type": "path"
+    }
+   },
+   "style": {
+    "gap": "0.25rem",
+    "color": "inherit",
+    "width": "fit-content",
+    "display": "inline-flex",
+    "font-size": "inherit",
+    "align-items": "center",
+    "font-family": "inherit",
+    "font-weight": "inherit",
+    "flex-direction": "row",
+    "justify-content": "center"
+   },
+   "events": {},
+   "classes": {
+    "hui-button-group": {
+     "formula": {
+      "type": "value",
+      "value": true
+     }
+    },
+    "hui-button-group-vertical": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "orientation"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "vertical"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    },
+    "hui-button-group-full-width": {
+     "formula": {
+      "path": [
+       "Attributes",
+       "full-width"
+      ],
+      "type": "path"
+     }
+    }
+   },
+   "children": [
+    "contentSlot"
+   ],
+   "variants": [
+    {
+     "style": {
+      "align-items": "stretch",
+      "flex-direction": "column"
+     },
+     "className": "hui-button-group-vertical"
+    },
+    {
+     "style": {
+      "width": "100%"
+     },
+     "className": "hui-button-group-full-width"
+    }
+   ]
+  },
+  "contentSlot": {
+   "type": "slot",
+   "children": []
+  }
+ },
+ "events": [],
+ "formulas": {},
+ "variables": {},
+ "workflows": {},
+ "attributes": {
+  "aria-label": {
+   "name": "aria-label",
+   "testValue": "Actions"
+  },
+  "full-width": {
+   "name": "full-width",
+   "testValue": false
+  },
+  "orientation": {
+   "name": "orientation",
+   "testValue": "horizontal"
+  }
+ }
+}

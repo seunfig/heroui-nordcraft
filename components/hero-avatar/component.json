@@ -1,0 +1,461 @@
+{
+ "apis": {},
+ "meta": {
+  "canvas": {
+   "style": {
+    "background": "var(--hui-background)"
+   }
+  },
+  "description": "HeroUI v3.2.9-inspired avatar with image loading/error fallback, initials text, semantic labels, and size variants. Source pinned to af303cb6fdc7ac1f4a29d5a9ba2daa0e7685af93.",
+  "testScenarios": {
+   "Small": {
+    "attributes": {
+     "alt": "Jordan Lee",
+     "src": "",
+     "size": "sm",
+     "fallback-text": "JL"
+    }
+   },
+   "Default": {
+    "isDefault": true,
+    "attributes": {
+     "alt": "Alex Rivera",
+     "src": "",
+     "size": "md",
+     "fallback-text": "AR"
+    }
+   }
+  }
+ },
+ "name": "hero-avatar",
+ "nodes": {
+  "root": {
+   "tag": "span",
+   "type": "element",
+   "attrs": {},
+   "style": {
+    "flex": "0 0 auto",
+    "color": "var(--hui-foreground)",
+    "width": "2.5rem",
+    "border": "1px solid var(--hui-border)",
+    "height": "2.5rem",
+    "display": "inline-flex",
+    "overflow": "hidden",
+    "font-size": "0.875rem",
+    "align-items": "center",
+    "font-family": "'Rubies Display', sans-serif",
+    "font-weight": "600",
+    "line-height": "1",
+    "user-select": "none",
+    "border-radius": "50%",
+    "flex-direction": "row",
+    "justify-content": "center",
+    "background-color": "var(--hui-background-secondary)"
+   },
+   "events": {},
+   "classes": {
+    "hui-avatar": {
+     "formula": {
+      "type": "value",
+      "value": true
+     }
+    },
+    "hui-avatar-lg": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "size"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "lg"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    },
+    "hui-avatar-md": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "size"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "md"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    },
+    "hui-avatar-sm": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "size"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "sm"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    },
+    "hui-avatar-xl": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "size"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "xl"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    }
+   },
+   "children": [
+    "avatarImage",
+    "fallback"
+   ],
+   "variants": [
+    {
+     "style": {
+      "width": "2rem",
+      "height": "2rem",
+      "font-size": "0.75rem"
+     },
+     "className": "hui-avatar-sm"
+    },
+    {
+     "style": {
+      "width": "3rem",
+      "height": "3rem",
+      "font-size": "1rem"
+     },
+     "className": "hui-avatar-lg"
+    },
+    {
+     "style": {
+      "width": "4rem",
+      "height": "4rem",
+      "font-size": "1.25rem"
+     },
+     "className": "hui-avatar-xl"
+    }
+   ]
+  },
+  "fallback": {
+   "tag": "span",
+   "type": "element",
+   "attrs": {
+    "role": {
+     "type": "value",
+     "value": "img"
+    },
+    "aria-label": {
+     "path": [
+      "Attributes",
+      "alt"
+     ],
+     "type": "path"
+    }
+   },
+   "style": {
+    "color": "inherit",
+    "display": "inline",
+    "font-size": "inherit",
+    "font-family": "inherit",
+    "font-weight": "inherit",
+    "flex-direction": "row"
+   },
+   "events": {},
+   "classes": {},
+   "children": [
+    "fallbackText"
+   ],
+   "condition": {
+    "type": "or",
+    "arguments": [
+     {
+      "formula": {
+       "name": "@toddle/equals",
+       "type": "function",
+       "arguments": [
+        {
+         "name": "First",
+         "formula": {
+          "path": [
+           "Attributes",
+           "src"
+          ],
+          "type": "path"
+         }
+        },
+        {
+         "name": "Second",
+         "formula": {
+          "type": "value",
+          "value": ""
+         }
+        }
+       ],
+       "display_name": "Equals"
+      }
+     },
+     {
+      "formula": {
+       "path": [
+        "Variables",
+        "hasImageError"
+       ],
+       "type": "path"
+      }
+     }
+    ]
+   }
+  },
+  "avatarImage": {
+   "tag": "img",
+   "type": "element",
+   "attrs": {
+    "alt": {
+     "path": [
+      "Attributes",
+      "alt"
+     ],
+     "type": "path"
+    },
+    "src": {
+     "path": [
+      "Attributes",
+      "src"
+     ],
+     "type": "path"
+    }
+   },
+   "style": {
+    "color": "inherit",
+    "width": "100%",
+    "height": "100%",
+    "display": "block",
+    "font-size": "inherit",
+    "object-fit": "cover",
+    "font-family": "inherit",
+    "font-weight": "inherit",
+    "flex-direction": "row"
+   },
+   "events": {
+    "load": {
+     "actions": [
+      {
+       "type": "TriggerWorkflow",
+       "workflow": "markImageLoaded",
+       "parameters": {}
+      }
+     ],
+     "trigger": "load"
+    },
+    "error": {
+     "actions": [
+      {
+       "type": "TriggerWorkflow",
+       "workflow": "markImageFailed",
+       "parameters": {}
+      }
+     ],
+     "trigger": "error"
+    }
+   },
+   "classes": {},
+   "children": [],
+   "condition": {
+    "type": "and",
+    "arguments": [
+     {
+      "formula": {
+       "name": "@toddle/notEqual",
+       "type": "function",
+       "arguments": [
+        {
+         "name": "First",
+         "formula": {
+          "path": [
+           "Attributes",
+           "src"
+          ],
+          "type": "path"
+         }
+        },
+        {
+         "name": "Second",
+         "formula": {
+          "type": "value",
+          "value": ""
+         }
+        }
+       ],
+       "display_name": "Not equal"
+      }
+     },
+     {
+      "formula": {
+       "name": "@toddle/not",
+       "type": "function",
+       "arguments": [
+        {
+         "name": "Input",
+         "formula": {
+          "path": [
+           "Variables",
+           "hasImageError"
+          ],
+          "type": "path"
+         }
+        }
+       ],
+       "display_name": "Not"
+      }
+     }
+    ]
+   }
+  },
+  "fallbackText": {
+   "type": "text",
+   "value": {
+    "path": [
+     "Attributes",
+     "fallback-text"
+    ],
+    "type": "path"
+   }
+  }
+ },
+ "events": [
+  {
+   "name": "onLoadingStatusChange"
+  }
+ ],
+ "formulas": {},
+ "variables": {
+  "hasImageError": {
+   "initialValue": {
+    "type": "value",
+    "value": false
+   }
+  }
+ },
+ "workflows": {
+  "markImageFailed": {
+   "actions": [
+    {
+     "data": {
+      "type": "value",
+      "value": true
+     },
+     "type": "SetVariable",
+     "variable": "hasImageError"
+    },
+    {
+     "data": {
+      "type": "value",
+      "value": "failed"
+     },
+     "type": "TriggerEvent",
+     "event": "onLoadingStatusChange"
+    }
+   ],
+   "parameters": []
+  },
+  "markImageLoaded": {
+   "actions": [
+    {
+     "data": {
+      "type": "value",
+      "value": false
+     },
+     "type": "SetVariable",
+     "variable": "hasImageError"
+    },
+    {
+     "data": {
+      "type": "value",
+      "value": "loaded"
+     },
+     "type": "TriggerEvent",
+     "event": "onLoadingStatusChange"
+    }
+   ],
+   "parameters": []
+  }
+ },
+ "attributes": {
+  "alt": {
+   "name": "alt",
+   "testValue": "Profile photo"
+  },
+  "src": {
+   "name": "src",
+   "testValue": ""
+  },
+  "size": {
+   "name": "size",
+   "testValue": "md"
+  },
+  "fallback-text": {
+   "name": "fallback-text",
+   "testValue": "AR"
+  }
+ }
+}

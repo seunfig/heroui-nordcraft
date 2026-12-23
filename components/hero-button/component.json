@@ -1,0 +1,1731 @@
+{
+ "apis": {},
+ "meta": {
+  "description": "HeroUI v3-style pill button with source-aligned props and children, including canonical variants, pending behavior, and reduced-motion support.",
+  "testScenarios": {
+   "Default": {
+    "isDefault": true,
+    "attributes": {
+     "size": "md",
+     "type": "button",
+     "variant": "primary",
+     "aria-label": "",
+     "full-width": false,
+     "is-pending": false,
+     "is-disabled": false,
+     "is-icon-only": false,
+     "aria-labelledby": ""
+    }
+   },
+   "Pending": {
+    "attributes": {
+     "size": "md",
+     "type": "button",
+     "variant": "primary",
+     "aria-label": "",
+     "full-width": false,
+     "is-pending": true,
+     "is-disabled": false,
+     "is-icon-only": false,
+     "aria-labelledby": ""
+    }
+   },
+   "Disabled": {
+    "attributes": {
+     "size": "md",
+     "type": "button",
+     "variant": "primary",
+     "aria-label": "",
+     "full-width": false,
+     "is-pending": false,
+     "is-disabled": true,
+     "is-icon-only": false,
+     "aria-labelledby": ""
+    }
+   }
+  }
+ },
+ "name": "hero-button",
+ "nodes": {
+  "root": {
+   "tag": "button",
+   "type": "element",
+   "attrs": {
+    "type": {
+     "path": [
+      "Attributes",
+      "type"
+     ],
+     "type": "path"
+    },
+    "disabled": {
+     "path": [
+      "Attributes",
+      "is-disabled"
+     ],
+     "type": "path"
+    },
+    "aria-busy": {
+     "type": "switch",
+     "cases": [
+      {
+       "formula": {
+        "type": "value",
+        "value": "true"
+       },
+       "condition": {
+        "path": [
+         "Attributes",
+         "is-pending"
+        ],
+        "type": "path"
+       }
+      }
+     ],
+     "default": {
+      "type": "value",
+      "value": null
+     }
+    },
+    "aria-label": {
+     "path": [
+      "Attributes",
+      "aria-label"
+     ],
+     "type": "path"
+    },
+    "aria-disabled": {
+     "type": "switch",
+     "cases": [
+      {
+       "formula": {
+        "type": "value",
+        "value": "true"
+       },
+       "condition": {
+        "path": [
+         "Attributes",
+         "is-pending"
+        ],
+        "type": "path"
+       }
+      }
+     ],
+     "default": {
+      "type": "value",
+      "value": null
+     }
+    },
+    "aria-labelledby": {
+     "path": [
+      "Attributes",
+      "aria-labelledby"
+     ],
+     "type": "path"
+    }
+   },
+   "style": {
+    "gap": "0.5rem",
+    "color": "var(--hui-button-foreground)",
+    "width": "var(--hui-button-width)",
+    "border": "1px solid var(--hui-button-border)",
+    "cursor": "var(--hui-button-cursor)",
+    "display": "inline-flex",
+    "padding": "0 var(--hui-button-horizontal-padding)",
+    "font-size": "var(--hui-button-font-size)",
+    "background": "var(--hui-button-background)",
+    "box-sizing": "border-box",
+    "min-height": "var(--hui-button-height)",
+    "text-align": "center",
+    "transition": "transform 250ms var(--hui-ease-smooth), background-color 100ms var(--hui-ease-out), box-shadow 100ms var(--hui-ease-out)",
+    "align-items": "center",
+    "font-family": "inherit",
+    "font-weight": "600",
+    "line-height": "1",
+    "border-radius": "9999px",
+    "flex-direction": "row",
+    "justify-content": "center",
+    "text-decoration": "none"
+   },
+   "events": {
+    "click": {
+     "actions": [
+      {
+       "type": "Switch",
+       "cases": [
+        {
+         "actions": [
+          {
+           "data": {
+            "path": [
+             "Event"
+            ],
+            "type": "path"
+           },
+           "type": "TriggerEvent",
+           "event": "onPress"
+          }
+         ],
+         "condition": {
+          "name": "@toddle/not",
+          "type": "function",
+          "label": "Not pending",
+          "arguments": [
+           {
+            "name": "Input",
+            "formula": {
+             "path": [
+              "Attributes",
+              "is-pending"
+             ],
+             "type": "path"
+            }
+           }
+          ],
+          "display_name": "Not"
+         }
+        }
+       ],
+       "default": {
+        "actions": []
+       }
+      }
+     ],
+     "trigger": "click"
+    }
+   },
+   "classes": {
+    "hui-button": {
+     "formula": {
+      "type": "value",
+      "value": true
+     }
+    },
+    "hui-pending": {
+     "formula": {
+      "path": [
+       "Attributes",
+       "is-pending"
+      ],
+      "type": "path"
+     }
+    },
+    "hui-size-lg": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "size"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "lg"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    },
+    "hui-size-md": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "size"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "md"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    },
+    "hui-size-sm": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "size"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "sm"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    },
+    "hui-icon-only": {
+     "formula": {
+      "path": [
+       "Attributes",
+       "is-icon-only"
+      ],
+      "type": "path"
+     }
+    },
+    "hui-full-width": {
+     "formula": {
+      "path": [
+       "Attributes",
+       "full-width"
+      ],
+      "type": "path"
+     }
+    },
+    "hui-variant-ghost": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "variant"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "ghost"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    },
+    "hui-variant-danger": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "variant"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "danger"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    },
+    "hui-variant-outline": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "variant"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "outline"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    },
+    "hui-variant-primary": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "variant"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "primary"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    },
+    "hui-variant-tertiary": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "variant"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "tertiary"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    },
+    "hui-variant-secondary": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "variant"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "secondary"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    },
+    "hui-variant-danger-soft": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "variant"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "danger-soft"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    }
+   },
+   "children": [
+    "pendingIndicator",
+    "buttonLabel"
+   ],
+   "variants": [
+    {
+     "style": {
+      "transform": "scale(var(--hui-button-scale))"
+     },
+     "active": true
+    },
+    {
+     "style": {
+      "outline": "2px solid var(--hui-focus)",
+      "outline-offset": "2px"
+     },
+     "focus-visible": true
+    },
+    {
+     "style": {
+      "cursor": "not-allowed",
+      "opacity": "var(--hui-disabled-opacity)"
+     },
+     "disabled": true
+    },
+    {
+     "hover": true,
+     "style": {
+      "background": "var(--hui-button-hover-background)"
+     }
+    },
+    {
+     "style": {
+      "transition-duration": "1ms"
+     },
+     "mediaQuery": {
+      "prefers-reduced-motion": "reduce"
+     }
+    }
+   ],
+   "_attrRemovals": [
+    "aria-label"
+   ],
+   "customProperties": {
+    "--hui-button-scale": {
+     "syntax": {
+      "name": "number",
+      "type": "primitive"
+     },
+     "formula": {
+      "type": "switch",
+      "cases": [
+       {
+        "formula": {
+         "type": "value",
+         "value": 0.98
+        },
+        "condition": {
+         "name": "@toddle/equals",
+         "type": "function",
+         "arguments": [
+          {
+           "name": "First",
+           "formula": {
+            "path": [
+             "Attributes",
+             "size"
+            ],
+            "type": "path"
+           }
+          },
+          {
+           "name": "Second",
+           "formula": {
+            "type": "value",
+            "value": "sm"
+           }
+          }
+         ],
+         "display_name": "Equals"
+        }
+       }
+      ],
+      "default": {
+       "type": "switch",
+       "cases": [
+        {
+         "formula": {
+          "type": "value",
+          "value": 0.96
+         },
+         "condition": {
+          "name": "@toddle/equals",
+          "type": "function",
+          "arguments": [
+           {
+            "name": "First",
+            "formula": {
+             "path": [
+              "Attributes",
+              "size"
+             ],
+             "type": "path"
+            }
+           },
+           {
+            "name": "Second",
+            "formula": {
+             "type": "value",
+             "value": "lg"
+            }
+           }
+          ],
+          "display_name": "Equals"
+         }
+        }
+       ],
+       "default": {
+        "type": "value",
+        "value": 0.97
+       }
+      }
+     }
+    },
+    "--hui-button-width": {
+     "syntax": {
+      "name": "*",
+      "type": "primitive"
+     },
+     "formula": {
+      "type": "switch",
+      "cases": [
+       {
+        "formula": {
+         "type": "value",
+         "value": "100%"
+        },
+        "condition": {
+         "path": [
+          "Attributes",
+          "full-width"
+         ],
+         "type": "path"
+        }
+       }
+      ],
+      "default": {
+       "type": "switch",
+       "cases": [
+        {
+         "formula": {
+          "type": "value",
+          "value": "var(--hui-button-height)"
+         },
+         "condition": {
+          "path": [
+           "Attributes",
+           "is-icon-only"
+          ],
+          "type": "path"
+         }
+        }
+       ],
+       "default": {
+        "type": "value",
+        "value": "fit-content"
+       }
+      }
+     }
+    },
+    "--hui-button-border": {
+     "syntax": {
+      "name": "color",
+      "type": "primitive"
+     },
+     "formula": {
+      "type": "switch",
+      "cases": [
+       {
+        "formula": {
+         "type": "value",
+         "value": "var(--hui-border)"
+        },
+        "condition": {
+         "name": "@toddle/equals",
+         "type": "function",
+         "arguments": [
+          {
+           "name": "First",
+           "formula": {
+            "path": [
+             "Attributes",
+             "variant"
+            ],
+            "type": "path"
+           }
+          },
+          {
+           "name": "Second",
+           "formula": {
+            "type": "value",
+            "value": "outline"
+           }
+          }
+         ],
+         "display_name": "Equals"
+        }
+       }
+      ],
+      "default": {
+       "type": "value",
+       "value": "transparent"
+      }
+     }
+    },
+    "--hui-button-cursor": {
+     "syntax": {
+      "name": "*",
+      "type": "primitive"
+     },
+     "formula": {
+      "type": "switch",
+      "cases": [
+       {
+        "formula": {
+         "type": "value",
+         "value": "wait"
+        },
+        "condition": {
+         "path": [
+          "Attributes",
+          "is-pending"
+         ],
+         "type": "path"
+        }
+       }
+      ],
+      "default": {
+       "type": "switch",
+       "cases": [
+        {
+         "formula": {
+          "type": "value",
+          "value": "not-allowed"
+         },
+         "condition": {
+          "path": [
+           "Attributes",
+           "is-disabled"
+          ],
+          "type": "path"
+         }
+        }
+       ],
+       "default": {
+        "type": "value",
+        "value": "pointer"
+       }
+      }
+     }
+    },
+    "--hui-button-height": {
+     "syntax": {
+      "name": "length",
+      "type": "primitive"
+     },
+     "formula": {
+      "type": "switch",
+      "cases": [
+       {
+        "formula": {
+         "type": "value",
+         "value": "2.25rem"
+        },
+        "condition": {
+         "name": "@toddle/equals",
+         "type": "function",
+         "arguments": [
+          {
+           "name": "First",
+           "formula": {
+            "path": [
+             "Attributes",
+             "size"
+            ],
+            "type": "path"
+           }
+          },
+          {
+           "name": "Second",
+           "formula": {
+            "type": "value",
+            "value": "sm"
+           }
+          }
+         ],
+         "display_name": "Equals"
+        }
+       }
+      ],
+      "default": {
+       "type": "switch",
+       "cases": [
+        {
+         "formula": {
+          "type": "value",
+          "value": "2.75rem"
+         },
+         "condition": {
+          "name": "@toddle/equals",
+          "type": "function",
+          "arguments": [
+           {
+            "name": "First",
+            "formula": {
+             "path": [
+              "Attributes",
+              "size"
+             ],
+             "type": "path"
+            }
+           },
+           {
+            "name": "Second",
+            "formula": {
+             "type": "value",
+             "value": "lg"
+            }
+           }
+          ],
+          "display_name": "Equals"
+         }
+        }
+       ],
+       "default": {
+        "type": "value",
+        "value": "2.5rem"
+       }
+      }
+     }
+    },
+    "--hui-button-padding": {
+     "syntax": {
+      "name": "length",
+      "type": "primitive"
+     },
+     "formula": {
+      "type": "switch",
+      "cases": [
+       {
+        "formula": {
+         "type": "value",
+         "value": "0.75rem"
+        },
+        "condition": {
+         "name": "@toddle/equals",
+         "type": "function",
+         "arguments": [
+          {
+           "name": "First",
+           "formula": {
+            "path": [
+             "Attributes",
+             "size"
+            ],
+            "type": "path"
+           }
+          },
+          {
+           "name": "Second",
+           "formula": {
+            "type": "value",
+            "value": "sm"
+           }
+          }
+         ],
+         "display_name": "Equals"
+        }
+       }
+      ],
+      "default": {
+       "type": "switch",
+       "cases": [
+        {
+         "formula": {
+          "type": "value",
+          "value": "1.25rem"
+         },
+         "condition": {
+          "name": "@toddle/equals",
+          "type": "function",
+          "arguments": [
+           {
+            "name": "First",
+            "formula": {
+             "path": [
+              "Attributes",
+              "size"
+             ],
+             "type": "path"
+            }
+           },
+           {
+            "name": "Second",
+            "formula": {
+             "type": "value",
+             "value": "lg"
+            }
+           }
+          ],
+          "display_name": "Equals"
+         }
+        }
+       ],
+       "default": {
+        "type": "value",
+        "value": "1rem"
+       }
+      }
+     }
+    },
+    "--hui-button-font-size": {
+     "syntax": {
+      "name": "length",
+      "type": "primitive"
+     },
+     "formula": {
+      "type": "switch",
+      "cases": [
+       {
+        "formula": {
+         "type": "value",
+         "value": "0.8125rem"
+        },
+        "condition": {
+         "name": "@toddle/equals",
+         "type": "function",
+         "arguments": [
+          {
+           "name": "First",
+           "formula": {
+            "path": [
+             "Attributes",
+             "size"
+            ],
+            "type": "path"
+           }
+          },
+          {
+           "name": "Second",
+           "formula": {
+            "type": "value",
+            "value": "sm"
+           }
+          }
+         ],
+         "display_name": "Equals"
+        }
+       }
+      ],
+      "default": {
+       "type": "switch",
+       "cases": [
+        {
+         "formula": {
+          "type": "value",
+          "value": "1rem"
+         },
+         "condition": {
+          "name": "@toddle/equals",
+          "type": "function",
+          "arguments": [
+           {
+            "name": "First",
+            "formula": {
+             "path": [
+              "Attributes",
+              "size"
+             ],
+             "type": "path"
+            }
+           },
+           {
+            "name": "Second",
+            "formula": {
+             "type": "value",
+             "value": "lg"
+            }
+           }
+          ],
+          "display_name": "Equals"
+         }
+        }
+       ],
+       "default": {
+        "type": "value",
+        "value": "0.875rem"
+       }
+      }
+     }
+    },
+    "--hui-button-background": {
+     "syntax": {
+      "name": "color",
+      "type": "primitive"
+     },
+     "formula": {
+      "type": "switch",
+      "cases": [
+       {
+        "formula": {
+         "type": "value",
+         "value": "var(--hui-accent)"
+        },
+        "condition": {
+         "name": "@toddle/equals",
+         "type": "function",
+         "arguments": [
+          {
+           "name": "First",
+           "formula": {
+            "path": [
+             "Attributes",
+             "variant"
+            ],
+            "type": "path"
+           }
+          },
+          {
+           "name": "Second",
+           "formula": {
+            "type": "value",
+            "value": "primary"
+           }
+          }
+         ],
+         "display_name": "Equals"
+        }
+       }
+      ],
+      "default": {
+       "type": "switch",
+       "cases": [
+        {
+         "formula": {
+          "type": "value",
+          "value": "var(--hui-default)"
+         },
+         "condition": {
+          "name": "@toddle/equals",
+          "type": "function",
+          "arguments": [
+           {
+            "name": "First",
+            "formula": {
+             "path": [
+              "Attributes",
+              "variant"
+             ],
+             "type": "path"
+            }
+           },
+           {
+            "name": "Second",
+            "formula": {
+             "type": "value",
+             "value": "secondary"
+            }
+           }
+          ],
+          "display_name": "Equals"
+         }
+        }
+       ],
+       "default": {
+        "type": "switch",
+        "cases": [
+         {
+          "formula": {
+           "type": "value",
+           "value": "var(--hui-danger)"
+          },
+          "condition": {
+           "name": "@toddle/equals",
+           "type": "function",
+           "arguments": [
+            {
+             "name": "First",
+             "formula": {
+              "path": [
+               "Attributes",
+               "variant"
+              ],
+              "type": "path"
+             }
+            },
+            {
+             "name": "Second",
+             "formula": {
+              "type": "value",
+              "value": "danger"
+             }
+            }
+           ],
+           "display_name": "Equals"
+          }
+         }
+        ],
+        "default": {
+         "type": "switch",
+         "cases": [
+          {
+           "formula": {
+            "type": "value",
+            "value": "var(--hui-danger-soft)"
+           },
+           "condition": {
+            "name": "@toddle/equals",
+            "type": "function",
+            "arguments": [
+             {
+              "name": "First",
+              "formula": {
+               "path": [
+                "Attributes",
+                "variant"
+               ],
+               "type": "path"
+              }
+             },
+             {
+              "name": "Second",
+              "formula": {
+               "type": "value",
+               "value": "danger-soft"
+              }
+             }
+            ],
+            "display_name": "Equals"
+           }
+          }
+         ],
+         "default": {
+          "type": "value",
+          "value": "transparent"
+         }
+        }
+       }
+      }
+     }
+    },
+    "--hui-button-foreground": {
+     "syntax": {
+      "name": "color",
+      "type": "primitive"
+     },
+     "formula": {
+      "type": "switch",
+      "cases": [
+       {
+        "formula": {
+         "type": "value",
+         "value": "var(--hui-accent-foreground)"
+        },
+        "condition": {
+         "name": "@toddle/equals",
+         "type": "function",
+         "arguments": [
+          {
+           "name": "First",
+           "formula": {
+            "path": [
+             "Attributes",
+             "variant"
+            ],
+            "type": "path"
+           }
+          },
+          {
+           "name": "Second",
+           "formula": {
+            "type": "value",
+            "value": "primary"
+           }
+          }
+         ],
+         "display_name": "Equals"
+        }
+       }
+      ],
+      "default": {
+       "type": "switch",
+       "cases": [
+        {
+         "formula": {
+          "type": "value",
+          "value": "var(--hui-default-foreground)"
+         },
+         "condition": {
+          "name": "@toddle/equals",
+          "type": "function",
+          "arguments": [
+           {
+            "name": "First",
+            "formula": {
+             "path": [
+              "Attributes",
+              "variant"
+             ],
+             "type": "path"
+            }
+           },
+           {
+            "name": "Second",
+            "formula": {
+             "type": "value",
+             "value": "secondary"
+            }
+           }
+          ],
+          "display_name": "Equals"
+         }
+        }
+       ],
+       "default": {
+        "type": "switch",
+        "cases": [
+         {
+          "formula": {
+           "type": "value",
+           "value": "var(--hui-danger-foreground)"
+          },
+          "condition": {
+           "name": "@toddle/equals",
+           "type": "function",
+           "arguments": [
+            {
+             "name": "First",
+             "formula": {
+              "path": [
+               "Attributes",
+               "variant"
+              ],
+              "type": "path"
+             }
+            },
+            {
+             "name": "Second",
+             "formula": {
+              "type": "value",
+              "value": "danger"
+             }
+            }
+           ],
+           "display_name": "Equals"
+          }
+         }
+        ],
+        "default": {
+         "type": "switch",
+         "cases": [
+          {
+           "formula": {
+            "type": "value",
+            "value": "var(--hui-danger-soft-foreground)"
+           },
+           "condition": {
+            "name": "@toddle/equals",
+            "type": "function",
+            "arguments": [
+             {
+              "name": "First",
+              "formula": {
+               "path": [
+                "Attributes",
+                "variant"
+               ],
+               "type": "path"
+              }
+             },
+             {
+              "name": "Second",
+              "formula": {
+               "type": "value",
+               "value": "danger-soft"
+              }
+             }
+            ],
+            "display_name": "Equals"
+           }
+          }
+         ],
+         "default": {
+          "type": "value",
+          "value": "var(--hui-foreground)"
+         }
+        }
+       }
+      }
+     }
+    },
+    "--hui-button-hover-background": {
+     "syntax": {
+      "name": "color",
+      "type": "primitive"
+     },
+     "formula": {
+      "type": "switch",
+      "cases": [
+       {
+        "formula": {
+         "type": "value",
+         "value": "var(--hui-accent-hover)"
+        },
+        "condition": {
+         "name": "@toddle/equals",
+         "type": "function",
+         "arguments": [
+          {
+           "name": "First",
+           "formula": {
+            "path": [
+             "Attributes",
+             "variant"
+            ],
+            "type": "path"
+           }
+          },
+          {
+           "name": "Second",
+           "formula": {
+            "type": "value",
+            "value": "primary"
+           }
+          }
+         ],
+         "display_name": "Equals"
+        }
+       }
+      ],
+      "default": {
+       "type": "switch",
+       "cases": [
+        {
+         "formula": {
+          "type": "value",
+          "value": "var(--hui-default-hover)"
+         },
+         "condition": {
+          "type": "or",
+          "arguments": [
+           {
+            "formula": {
+             "name": "@toddle/equals",
+             "type": "function",
+             "arguments": [
+              {
+               "name": "First",
+               "formula": {
+                "path": [
+                 "Attributes",
+                 "variant"
+                ],
+                "type": "path"
+               }
+              },
+              {
+               "name": "Second",
+               "formula": {
+                "type": "value",
+                "value": "secondary"
+               }
+              }
+             ],
+             "display_name": "Equals"
+            }
+           },
+           {
+            "formula": {
+             "name": "@toddle/equals",
+             "type": "function",
+             "arguments": [
+              {
+               "name": "First",
+               "formula": {
+                "path": [
+                 "Attributes",
+                 "variant"
+                ],
+                "type": "path"
+               }
+              },
+              {
+               "name": "Second",
+               "formula": {
+                "type": "value",
+                "value": "tertiary"
+               }
+              }
+             ],
+             "display_name": "Equals"
+            }
+           }
+          ]
+         }
+        }
+       ],
+       "default": {
+        "type": "switch",
+        "cases": [
+         {
+          "formula": {
+           "type": "value",
+           "value": "var(--hui-danger-hover)"
+          },
+          "condition": {
+           "name": "@toddle/equals",
+           "type": "function",
+           "arguments": [
+            {
+             "name": "First",
+             "formula": {
+              "path": [
+               "Attributes",
+               "variant"
+              ],
+              "type": "path"
+             }
+            },
+            {
+             "name": "Second",
+             "formula": {
+              "type": "value",
+              "value": "danger"
+             }
+            }
+           ],
+           "display_name": "Equals"
+          }
+         }
+        ],
+        "default": {
+         "type": "switch",
+         "cases": [
+          {
+           "formula": {
+            "type": "value",
+            "value": "var(--hui-danger-soft-hover)"
+           },
+           "condition": {
+            "name": "@toddle/equals",
+            "type": "function",
+            "arguments": [
+             {
+              "name": "First",
+              "formula": {
+               "path": [
+                "Attributes",
+                "variant"
+               ],
+               "type": "path"
+              }
+             },
+             {
+              "name": "Second",
+              "formula": {
+               "type": "value",
+               "value": "danger-soft"
+              }
+             }
+            ],
+            "display_name": "Equals"
+           }
+          }
+         ],
+         "default": {
+          "type": "value",
+          "value": "var(--hui-fill-hover)"
+         }
+        }
+       }
+      }
+     }
+    },
+    "--hui-button-horizontal-padding": {
+     "syntax": {
+      "name": "length",
+      "type": "primitive"
+     },
+     "formula": {
+      "type": "switch",
+      "cases": [
+       {
+        "formula": {
+         "type": "value",
+         "value": "0rem"
+        },
+        "condition": {
+         "path": [
+          "Attributes",
+          "is-icon-only"
+         ],
+         "type": "path"
+        }
+       }
+      ],
+      "default": {
+       "type": "switch",
+       "cases": [
+        {
+         "formula": {
+          "type": "value",
+          "value": "0.75rem"
+         },
+         "condition": {
+          "name": "@toddle/equals",
+          "type": "function",
+          "arguments": [
+           {
+            "name": "First",
+            "formula": {
+             "path": [
+              "Attributes",
+              "size"
+             ],
+             "type": "path"
+            }
+           },
+           {
+            "name": "Second",
+            "formula": {
+             "type": "value",
+             "value": "sm"
+            }
+           }
+          ],
+          "display_name": "Equals"
+         }
+        }
+       ],
+       "default": {
+        "type": "switch",
+        "cases": [
+         {
+          "formula": {
+           "type": "value",
+           "value": "1.25rem"
+          },
+          "condition": {
+           "name": "@toddle/equals",
+           "type": "function",
+           "arguments": [
+            {
+             "name": "First",
+             "formula": {
+              "path": [
+               "Attributes",
+               "size"
+              ],
+              "type": "path"
+             }
+            },
+            {
+             "name": "Second",
+             "formula": {
+              "type": "value",
+              "value": "lg"
+             }
+            }
+           ],
+           "display_name": "Equals"
+          }
+         }
+        ],
+        "default": {
+         "type": "value",
+         "value": "1rem"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "buttonLabel": {
+   "tag": "span",
+   "type": "element",
+   "attrs": {
+    "aria-live": {
+     "type": "switch",
+     "cases": [
+      {
+       "formula": {
+        "type": "value",
+        "value": "polite"
+       },
+       "condition": {
+        "path": [
+         "Attributes",
+         "is-pending"
+        ],
+        "type": "path"
+       }
+      }
+     ],
+     "default": {
+      "type": "value",
+      "value": null
+     }
+    }
+   },
+   "style": {
+    "color": "inherit",
+    "display": "inline",
+    "font-size": "inherit",
+    "font-family": "inherit",
+    "font-weight": "inherit",
+    "flex-direction": "row"
+   },
+   "events": {},
+   "classes": {},
+   "children": [
+    "buttonContent"
+   ]
+  },
+  "buttonContent": {
+   "type": "slot",
+   "children": [
+    "buttonLabelText"
+   ]
+  },
+  "buttonLabelText": {
+   "type": "text",
+   "value": {
+    "type": "value",
+    "value": "Continue"
+   }
+  },
+  "pendingIndicator": {
+   "tag": "span",
+   "type": "element",
+   "attrs": {
+    "aria-hidden": {
+     "type": "value",
+     "value": "true"
+    }
+   },
+   "style": {
+    "color": "inherit",
+    "width": "0.8em",
+    "border": "2px solid currentColor",
+    "height": "0.8em",
+    "display": "inline-block",
+    "animation": "hui-spin 0.75s linear infinite",
+    "font-size": "inherit",
+    "font-family": "inherit",
+    "font-weight": "inherit",
+    "border-radius": "50%",
+    "flex-direction": "row",
+    "border-right-color": "transparent"
+   },
+   "events": {},
+   "classes": {},
+   "children": [],
+   "variants": [
+    {
+     "style": {
+      "animation": "none",
+      "border-right-color": "currentColor"
+     },
+     "mediaQuery": {
+      "prefers-reduced-motion": "reduce"
+     }
+    }
+   ],
+   "condition": {
+    "path": [
+     "Attributes",
+     "is-pending"
+    ],
+    "type": "path"
+   },
+   "animations": {
+    "hui-spin": {
+     "1-transform": {
+      "key": "transform",
+      "value": "rotate(360deg)",
+      "position": 1
+     }
+    }
+   }
+  }
+ },
+ "events": [
+  {
+   "name": "onPress"
+  }
+ ],
+ "formulas": {},
+ "variables": {},
+ "workflows": {},
+ "attributes": {
+  "size": {
+   "name": "size",
+   "testValue": "md"
+  },
+  "type": {
+   "name": "type",
+   "testValue": "button"
+  },
+  "variant": {
+   "name": "variant",
+   "testValue": "primary"
+  },
+  "aria-label": {
+   "name": "aria-label",
+   "testValue": ""
+  },
+  "full-width": {
+   "name": "full-width",
+   "testValue": false
+  },
+  "is-pending": {
+   "name": "is-pending",
+   "testValue": false
+  },
+  "is-disabled": {
+   "name": "is-disabled",
+   "testValue": false
+  },
+  "is-icon-only": {
+   "name": "is-icon-only",
+   "testValue": false
+  },
+  "aria-labelledby": {
+   "name": "aria-labelledby",
+   "testValue": ""
+  }
+ }
+}

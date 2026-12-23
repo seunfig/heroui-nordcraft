@@ -1,0 +1,67 @@
+{
+  "name": "hero-button",
+  "version": "0.1.0",
+  "category": "heroUI-v3-derived",
+  "source": {
+    "library": "HeroUI",
+    "platform": "web",
+    "style": "classic",
+    "slug": "button",
+    "pin": "v3.2.9 (af303cb6fdc7ac1f4a29d5a9ba2daa0e7685af93)",
+    "licence": "Apache-2.0 \u2014 preserve licence/notices, mark modifications (upstream: NextUI Inc.)"
+  },
+  "behaviour": "native",
+  "rootKind": "element",
+  "requires": {
+    "packages": [],
+    "provider": null,
+    "components": [],
+    "tokens": [
+      "--hui-accent",
+      "--hui-accent-foreground",
+      "--hui-accent-hover",
+      "--hui-border",
+      "--hui-button-background",
+      "--hui-button-border",
+      "--hui-button-cursor",
+      "--hui-button-font-size",
+      "--hui-button-foreground",
+      "--hui-button-height",
+      "--hui-button-horizontal-padding",
+      "--hui-button-hover-background",
+      "--hui-button-padding",
+      "--hui-button-scale",
+      "--hui-button-width",
+      "--hui-danger",
+      "--hui-danger-foreground",
+      "--hui-danger-hover",
+      "--hui-danger-soft",
+      "--hui-danger-soft-foreground",
+      "--hui-danger-soft-hover",
+      "--hui-default",
+      "--hui-default-foreground",
+      "--hui-default-hover",
+      "--hui-disabled-opacity",
+      "--hui-ease-out",
+      "--hui-ease-smooth",
+      "--hui-fill-hover",
+      "--hui-focus",
+      "--hui-foreground"
+    ],
+    "formulas": [],
+    "actions": []
+  },
+  "install": {
+    "order": "after foundations (--hui-* tokens) and dependencies",
+    "mode": "files (paste envelope regenerated from component.json export record)",
+    "destination": "components/hero-button"
+  },
+  "verification": {
+    "level": "L3",
+    "editorBuild": "newrubies start branch export 7cad473c \u2014 validation clean (informational unused-token notices only)",
+    "date": "2026-12-23",
+    "notes": "L4 runtime + L5 visual not yet complete; see registry README gaps"
+  },
+  "deviations": "See README gaps table \u2014 HeroUI-inspired with documented adaptations, not a verified upstream port",
+  "supersedes": null
+}

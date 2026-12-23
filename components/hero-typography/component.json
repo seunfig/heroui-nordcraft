@@ -1,0 +1,486 @@
+{
+ "apis": {},
+ "meta": {
+  "canvas": {
+   "style": {
+    "background": "var(--hui-background)"
+   }
+  },
+  "description": "HeroUI v3.2.9-inspired text primitive with heading, body, label, and muted variants, rendered with Rubies Display. Source pinned to af303cb6fdc7ac1f4a29d5a9ba2daa0e7685af93.",
+  "testScenarios": {
+   "Default": {
+    "isDefault": true,
+    "attributes": {
+     "text": "Build clear interfaces.",
+     "variant": "body"
+    }
+   },
+   "Heading": {
+    "attributes": {
+     "text": "A better design system",
+     "variant": "h2"
+    }
+   }
+  }
+ },
+ "name": "hero-typography",
+ "nodes": {
+  "root": {
+   "tag": "p",
+   "type": "element",
+   "attrs": {
+    "role": {
+     "type": "switch",
+     "cases": [
+      {
+       "formula": {
+        "type": "value",
+        "value": "heading"
+       },
+       "condition": {
+        "type": "or",
+        "arguments": [
+         {
+          "formula": {
+           "name": "@toddle/equals",
+           "type": "function",
+           "arguments": [
+            {
+             "name": "First",
+             "formula": {
+              "path": [
+               "Attributes",
+               "variant"
+              ],
+              "type": "path"
+             }
+            },
+            {
+             "name": "Second",
+             "formula": {
+              "type": "value",
+              "value": "h1"
+             }
+            }
+           ],
+           "display_name": "Equals"
+          }
+         },
+         {
+          "formula": {
+           "name": "@toddle/equals",
+           "type": "function",
+           "arguments": [
+            {
+             "name": "First",
+             "formula": {
+              "path": [
+               "Attributes",
+               "variant"
+              ],
+              "type": "path"
+             }
+            },
+            {
+             "name": "Second",
+             "formula": {
+              "type": "value",
+              "value": "h2"
+             }
+            }
+           ],
+           "display_name": "Equals"
+          }
+         },
+         {
+          "formula": {
+           "name": "@toddle/equals",
+           "type": "function",
+           "arguments": [
+            {
+             "name": "First",
+             "formula": {
+              "path": [
+               "Attributes",
+               "variant"
+              ],
+              "type": "path"
+             }
+            },
+            {
+             "name": "Second",
+             "formula": {
+              "type": "value",
+              "value": "h3"
+             }
+            }
+           ],
+           "display_name": "Equals"
+          }
+         }
+        ]
+       }
+      }
+     ],
+     "default": {
+      "type": "value",
+      "value": null
+     }
+    },
+    "aria-level": {
+     "type": "switch",
+     "cases": [
+      {
+       "formula": {
+        "type": "value",
+        "value": "1"
+       },
+       "condition": {
+        "name": "@toddle/equals",
+        "type": "function",
+        "arguments": [
+         {
+          "name": "First",
+          "formula": {
+           "path": [
+            "Attributes",
+            "variant"
+           ],
+           "type": "path"
+          }
+         },
+         {
+          "name": "Second",
+          "formula": {
+           "type": "value",
+           "value": "h1"
+          }
+         }
+        ],
+        "display_name": "Equals"
+       }
+      }
+     ],
+     "default": {
+      "type": "switch",
+      "cases": [
+       {
+        "formula": {
+         "type": "value",
+         "value": "2"
+        },
+        "condition": {
+         "name": "@toddle/equals",
+         "type": "function",
+         "arguments": [
+          {
+           "name": "First",
+           "formula": {
+            "path": [
+             "Attributes",
+             "variant"
+            ],
+            "type": "path"
+           }
+          },
+          {
+           "name": "Second",
+           "formula": {
+            "type": "value",
+            "value": "h2"
+           }
+          }
+         ],
+         "display_name": "Equals"
+        }
+       }
+      ],
+      "default": {
+       "type": "switch",
+       "cases": [
+        {
+         "formula": {
+          "type": "value",
+          "value": "3"
+         },
+         "condition": {
+          "name": "@toddle/equals",
+          "type": "function",
+          "arguments": [
+           {
+            "name": "First",
+            "formula": {
+             "path": [
+              "Attributes",
+              "variant"
+             ],
+             "type": "path"
+            }
+           },
+           {
+            "name": "Second",
+            "formula": {
+             "type": "value",
+             "value": "h3"
+            }
+           }
+          ],
+          "display_name": "Equals"
+         }
+        }
+       ],
+       "default": {
+        "type": "value",
+        "value": null
+       }
+      }
+     }
+    }
+   },
+   "style": {
+    "color": "var(--hui-foreground)",
+    "margin": "0",
+    "display": "block",
+    "font-size": "1rem",
+    "font-family": "'Rubies Display', sans-serif",
+    "font-weight": "400",
+    "line-height": "1.6",
+    "flex-direction": "row"
+   },
+   "events": {},
+   "classes": {
+    "hui-typography": {
+     "formula": {
+      "type": "value",
+      "value": true
+     }
+    },
+    "hui-typography-h1": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "variant"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "h1"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    },
+    "hui-typography-h2": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "variant"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "h2"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    },
+    "hui-typography-h3": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "variant"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "h3"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    },
+    "hui-typography-body": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "variant"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "body"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    },
+    "hui-typography-label": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "variant"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "label"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    },
+    "hui-typography-muted": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "variant"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "muted"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    }
+   },
+   "children": [
+    "textNode"
+   ],
+   "variants": [
+    {
+     "style": {
+      "font-size": "clamp(2.25rem, 5vw, 3.5rem)",
+      "font-weight": "700",
+      "line-height": "1.05",
+      "letter-spacing": "-0.03em"
+     },
+     "className": "hui-typography-h1"
+    },
+    {
+     "style": {
+      "font-size": "clamp(1.75rem, 3.5vw, 2.5rem)",
+      "font-weight": "650",
+      "line-height": "1.15",
+      "letter-spacing": "-0.02em"
+     },
+     "className": "hui-typography-h2"
+    },
+    {
+     "style": {
+      "font-size": "1.375rem",
+      "font-weight": "600",
+      "line-height": "1.25"
+     },
+     "className": "hui-typography-h3"
+    },
+    {
+     "style": {
+      "font-size": "0.875rem",
+      "font-weight": "600",
+      "line-height": "1.4"
+     },
+     "className": "hui-typography-label"
+    },
+    {
+     "style": {
+      "color": "var(--hui-muted)"
+     },
+     "className": "hui-typography-muted"
+    }
+   ]
+  },
+  "textNode": {
+   "type": "text",
+   "value": {
+    "path": [
+     "Attributes",
+     "text"
+    ],
+    "type": "path"
+   }
+  }
+ },
+ "events": [],
+ "formulas": {},
+ "variables": {},
+ "workflows": {},
+ "attributes": {
+  "text": {
+   "name": "text",
+   "testValue": "Build clear interfaces."
+  },
+  "variant": {
+   "name": "variant",
+   "testValue": "body"
+  }
+ }
+}

@@ -1,0 +1,354 @@
+{
+ "apis": {},
+ "meta": {
+  "description": "HeroUI v3.2.9-inspired controlled toggle button with selected and disabled states, semantic pressed state, and reduced-motion support; source pinned to af303cb6fdc7ac1f4a29d5a9ba2daa0e7685af93.",
+  "testScenarios": {
+   "Default": {
+    "isDefault": true,
+    "attributes": {
+     "size": "md",
+     "variant": "default",
+     "aria-label": "Toggle option",
+     "is-disabled": false,
+     "is-selected": false
+    }
+   },
+   "Selected": {
+    "attributes": {
+     "size": "md",
+     "variant": "default",
+     "aria-label": "Toggle option",
+     "is-disabled": false,
+     "is-selected": true
+    }
+   }
+  }
+ },
+ "name": "hero-toggle-button",
+ "nodes": {
+  "root": {
+   "tag": "button",
+   "type": "element",
+   "attrs": {
+    "type": {
+     "type": "value",
+     "value": "button"
+    },
+    "disabled": {
+     "path": [
+      "Attributes",
+      "is-disabled"
+     ],
+     "type": "path"
+    },
+    "aria-label": {
+     "path": [
+      "Attributes",
+      "aria-label"
+     ],
+     "type": "path"
+    },
+    "aria-pressed": {
+     "type": "switch",
+     "cases": [
+      {
+       "formula": {
+        "type": "value",
+        "value": "true"
+       },
+       "condition": {
+        "path": [
+         "Attributes",
+         "is-selected"
+        ],
+        "type": "path"
+       }
+      }
+     ],
+     "default": {
+      "type": "value",
+      "value": "false"
+     }
+    }
+   },
+   "style": {
+    "gap": "0.5rem",
+    "color": "var(--hui-default-foreground)",
+    "border": "0",
+    "cursor": "pointer",
+    "display": "inline-flex",
+    "padding": "0 1rem",
+    "font-size": "0.875rem",
+    "background": "var(--hui-default)",
+    "min-height": "2.25rem",
+    "transition": "transform 250ms var(--hui-ease-smooth), background-color 100ms var(--hui-ease-out)",
+    "align-items": "center",
+    "font-family": "inherit",
+    "font-weight": "500",
+    "border-radius": "9999px",
+    "flex-direction": "row",
+    "justify-content": "center"
+   },
+   "events": {
+    "click": {
+     "actions": [
+      {
+       "type": "Switch",
+       "cases": [
+        {
+         "actions": [
+          {
+           "data": {
+            "path": [
+             "Event"
+            ],
+            "type": "path"
+           },
+           "type": "TriggerEvent",
+           "event": "onPress"
+          }
+         ],
+         "condition": {
+          "name": "@toddle/not",
+          "type": "function",
+          "label": "Enabled",
+          "arguments": [
+           {
+            "name": "Input",
+            "formula": {
+             "path": [
+              "Attributes",
+              "is-disabled"
+             ],
+             "type": "path"
+            }
+           }
+          ],
+          "display_name": "Not"
+         }
+        }
+       ],
+       "default": {
+        "actions": []
+       }
+      }
+     ],
+     "trigger": "click"
+    }
+   },
+   "classes": {
+    "hui-toggle-lg": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "size"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "lg"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    },
+    "hui-toggle-sm": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "size"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "sm"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    },
+    "hui-toggle-ghost": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "variant"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "ghost"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    },
+    "hui-toggle-button": {
+     "formula": {
+      "type": "value",
+      "value": true
+     }
+    },
+    "hui-toggle-disabled": {
+     "formula": {
+      "path": [
+       "Attributes",
+       "is-disabled"
+      ],
+      "type": "path"
+     }
+    },
+    "hui-toggle-selected": {
+     "formula": {
+      "path": [
+       "Attributes",
+       "is-selected"
+      ],
+      "type": "path"
+     }
+    }
+   },
+   "children": [
+    "contentSlot"
+   ],
+   "variants": [
+    {
+     "style": {
+      "padding": "0 0.75rem",
+      "min-height": "2rem"
+     },
+     "className": "hui-toggle-sm"
+    },
+    {
+     "style": {
+      "padding": "0 1.25rem",
+      "font-size": "1rem",
+      "min-height": "2.75rem"
+     },
+     "className": "hui-toggle-lg"
+    },
+    {
+     "style": {
+      "background": "transparent"
+     },
+     "className": "hui-toggle-ghost"
+    },
+    {
+     "style": {
+      "color": "var(--hui-accent-soft-foreground)",
+      "background": "var(--hui-accent-soft)"
+     },
+     "className": "hui-toggle-selected"
+    },
+    {
+     "style": {
+      "cursor": "not-allowed",
+      "opacity": "var(--hui-disabled-opacity)"
+     },
+     "className": "hui-toggle-disabled"
+    },
+    {
+     "style": {
+      "outline": "2px solid var(--hui-focus)",
+      "outline-offset": "2px"
+     },
+     "focus-visible": true
+    },
+    {
+     "hover": true,
+     "style": {
+      "background": "var(--hui-default-hover)"
+     }
+    },
+    {
+     "style": {
+      "transform": "scale(0.97)"
+     },
+     "active": true
+    },
+    {
+     "style": {
+      "transform": "none"
+     },
+     "disabled": true
+    },
+    {
+     "style": {
+      "transition-duration": "1ms"
+     },
+     "mediaQuery": {
+      "prefers-reduced-motion": "reduce"
+     }
+    }
+   ],
+   "animations": {},
+   "customProperties": {}
+  },
+  "contentSlot": {
+   "type": "slot",
+   "children": []
+  }
+ },
+ "events": [
+  {
+   "name": "onPress"
+  }
+ ],
+ "formulas": {},
+ "variables": {},
+ "workflows": {},
+ "attributes": {
+  "size": {
+   "name": "size",
+   "testValue": "md"
+  },
+  "variant": {
+   "name": "variant",
+   "testValue": "default"
+  },
+  "aria-label": {
+   "name": "aria-label",
+   "testValue": "Toggle option"
+  },
+  "is-disabled": {
+   "name": "is-disabled",
+   "testValue": false
+  },
+  "is-selected": {
+   "name": "is-selected",
+   "testValue": false
+  }
+ }
+}

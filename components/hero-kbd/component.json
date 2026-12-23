@@ -1,0 +1,190 @@
+{
+ "apis": {},
+ "meta": {
+  "description": "HeroUI v3.2.9-inspired keyboard shortcut key with compact and comfortable sizes. Source pinned to af303cb6fdc7ac1f4a29d5a9ba2daa0e7685af93.",
+  "testScenarios": {
+   "Compact": {
+    "attributes": {
+     "size": "sm",
+     "label": "Esc"
+    }
+   },
+   "Default": {
+    "isDefault": true,
+    "attributes": {
+     "size": "md",
+     "label": "\u2318 K"
+    }
+   }
+  }
+ },
+ "name": "hero-kbd",
+ "nodes": {
+  "root": {
+   "tag": "kbd",
+   "type": "element",
+   "attrs": {
+    "aria-label": {
+     "path": [
+      "Attributes",
+      "label"
+     ],
+     "type": "path"
+    }
+   },
+   "style": {
+    "color": "var(--hui-foreground)",
+    "border": "1px solid var(--hui-border)",
+    "display": "inline-flex",
+    "padding": "0.25rem 0.375rem",
+    "font-size": "0.8125rem",
+    "min-width": "1.5rem",
+    "min-height": "1.5rem",
+    "align-items": "center",
+    "font-family": "'Rubies Display', sans-serif",
+    "font-weight": "500",
+    "line-height": "1",
+    "white-space": "pre",
+    "border-radius": "var(--hui-radius)",
+    "flex-direction": "row",
+    "justify-content": "center",
+    "background-color": "var(--hui-background-secondary)",
+    "border-bottom-width": "2px"
+   },
+   "events": {},
+   "classes": {
+    "hui-kbd": {
+     "formula": {
+      "type": "value",
+      "value": true
+     }
+    },
+    "hui-kbd-lg": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "size"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "lg"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    },
+    "hui-kbd-md": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "size"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "md"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    },
+    "hui-kbd-sm": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "size"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "sm"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    }
+   },
+   "children": [
+    "keyLabel"
+   ],
+   "variants": [
+    {
+     "style": {
+      "padding": "0.1875rem 0.25rem",
+      "font-size": "0.6875rem",
+      "min-width": "1.25rem",
+      "min-height": "1.25rem"
+     },
+     "className": "hui-kbd-sm"
+    },
+    {
+     "style": {
+      "padding": "0.375rem 0.5rem",
+      "font-size": "0.9375rem",
+      "min-width": "1.875rem",
+      "min-height": "1.875rem"
+     },
+     "className": "hui-kbd-lg"
+    }
+   ]
+  },
+  "keyLabel": {
+   "type": "text",
+   "value": {
+    "path": [
+     "Attributes",
+     "label"
+    ],
+    "type": "path"
+   }
+  }
+ },
+ "events": [],
+ "formulas": {},
+ "variables": {},
+ "workflows": {},
+ "attributes": {
+  "size": {
+   "name": "size",
+   "testValue": "md"
+  },
+  "label": {
+   "name": "label",
+   "testValue": "\u2318 K"
+  }
+ }
+}

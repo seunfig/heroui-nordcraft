@@ -1,0 +1,204 @@
+{
+ "apis": {},
+ "meta": {
+  "description": "HeroUI v3.2.9-inspired avatar group with accessible group labeling, overlap control, and reusable hero-avatar children. Source pinned to af303cb6fdc7ac1f4a29d5a9ba2daa0e7685af93.",
+  "testScenarios": {
+   "Default": {
+    "isDefault": true,
+    "attributes": {
+     "size": "md",
+     "label": "Team members",
+     "avatars": [
+      {
+       "alt": "Alex Rivera",
+       "src": "",
+       "fallbackText": "AR"
+      },
+      {
+       "alt": "Jordan Lee",
+       "src": "",
+       "fallbackText": "JL"
+      },
+      {
+       "alt": "Sam Chen",
+       "src": "",
+       "fallbackText": "SC"
+      }
+     ],
+     "stacked": true
+    }
+   },
+   "Expanded": {
+    "attributes": {
+     "size": "sm",
+     "label": "Project reviewers",
+     "avatars": [
+      {
+       "alt": "Alex Rivera",
+       "src": "",
+       "fallbackText": "AR"
+      },
+      {
+       "alt": "Jordan Lee",
+       "src": "",
+       "fallbackText": "JL"
+      }
+     ],
+     "stacked": false
+    }
+   }
+  }
+ },
+ "name": "hero-avatar-group",
+ "nodes": {
+  "root": {
+   "tag": "div",
+   "type": "element",
+   "attrs": {
+    "role": {
+     "type": "value",
+     "value": "group"
+    },
+    "aria-label": {
+     "path": [
+      "Attributes",
+      "label"
+     ],
+     "type": "path"
+    }
+   },
+   "style": {
+    "gap": "var(--hui-avatar-group-gap)",
+    "color": "inherit",
+    "display": "inline-flex",
+    "font-size": "inherit",
+    "align-items": "center",
+    "font-family": "inherit",
+    "font-weight": "inherit",
+    "flex-direction": "row"
+   },
+   "events": {},
+   "classes": {},
+   "children": [
+    "avatarItem"
+   ],
+   "customProperties": {
+    "--hui-avatar-group-gap": {
+     "syntax": {
+      "name": "length",
+      "type": "primitive"
+     },
+     "formula": {
+      "type": "switch",
+      "cases": [
+       {
+        "formula": {
+         "type": "value",
+         "value": "-0.5rem"
+        },
+        "condition": {
+         "path": [
+          "Attributes",
+          "stacked"
+         ],
+         "type": "path"
+        }
+       }
+      ],
+      "default": {
+       "type": "value",
+       "value": "0.5rem"
+      }
+     }
+    }
+   }
+  },
+  "avatarItem": {
+   "name": "hero-avatar",
+   "type": "component",
+   "attrs": {
+    "alt": {
+     "path": [
+      "ListItem",
+      "Item",
+      "alt"
+     ],
+     "type": "path"
+    },
+    "src": {
+     "path": [
+      "ListItem",
+      "Item",
+      "src"
+     ],
+     "type": "path"
+    },
+    "size": {
+     "path": [
+      "Attributes",
+      "size"
+     ],
+     "type": "path"
+    },
+    "fallback-text": {
+     "path": [
+      "ListItem",
+      "Item",
+      "fallbackText"
+     ],
+     "type": "path"
+    }
+   },
+   "style": {
+    "border": "2px solid var(--hui-background)"
+   },
+   "events": {},
+   "repeat": {
+    "path": [
+     "Attributes",
+     "avatars"
+    ],
+    "type": "path"
+   },
+   "children": []
+  }
+ },
+ "events": [],
+ "formulas": {},
+ "variables": {},
+ "workflows": {},
+ "attributes": {
+  "size": {
+   "name": "size",
+   "testValue": "md"
+  },
+  "label": {
+   "name": "label",
+   "testValue": "Team members"
+  },
+  "avatars": {
+   "name": "avatars",
+   "testValue": [
+    {
+     "alt": "Alex Rivera",
+     "src": "",
+     "fallbackText": "AR"
+    },
+    {
+     "alt": "Jordan Lee",
+     "src": "",
+     "fallbackText": "JL"
+    },
+    {
+     "alt": "Sam Chen",
+     "src": "",
+     "fallbackText": "SC"
+    }
+   ]
+  },
+  "stacked": {
+   "name": "stacked",
+   "testValue": true
+  }
+ }
+}

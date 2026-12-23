@@ -1,0 +1,167 @@
+{
+ "apis": {},
+ "meta": {
+  "description": "HeroUI v3.2.9-inspired semantic toggle group with labelled horizontal or vertical composition, optional detached spacing, and a default slot for controlled toggle buttons; source pinned to af303cb6fdc7ac1f4a29d5a9ba2daa0e7685af93.",
+  "testScenarios": {
+   "Default": {
+    "isDefault": true,
+    "attributes": {
+     "aria-label": "Display options",
+     "full-width": false,
+     "is-detached": false,
+     "orientation": "horizontal"
+    }
+   },
+   "Vertical": {
+    "attributes": {
+     "aria-label": "View options",
+     "full-width": false,
+     "is-detached": true,
+     "orientation": "vertical"
+    }
+   }
+  }
+ },
+ "name": "hero-toggle-button-group",
+ "nodes": {
+  "root": {
+   "tag": "div",
+   "type": "element",
+   "attrs": {
+    "role": {
+     "type": "value",
+     "value": "group"
+    },
+    "aria-label": {
+     "path": [
+      "Attributes",
+      "aria-label"
+     ],
+     "type": "path"
+    },
+    "aria-orientation": {
+     "path": [
+      "Attributes",
+      "orientation"
+     ],
+     "type": "path"
+    }
+   },
+   "style": {
+    "gap": "0",
+    "color": "inherit",
+    "width": "fit-content",
+    "display": "inline-flex",
+    "font-size": "inherit",
+    "align-items": "center",
+    "font-family": "inherit",
+    "font-weight": "inherit",
+    "flex-direction": "row",
+    "justify-content": "center"
+   },
+   "events": {},
+   "classes": {
+    "hui-toggle-group": {
+     "formula": {
+      "type": "value",
+      "value": true
+     }
+    },
+    "hui-toggle-group-detached": {
+     "formula": {
+      "path": [
+       "Attributes",
+       "is-detached"
+      ],
+      "type": "path"
+     }
+    },
+    "hui-toggle-group-vertical": {
+     "formula": {
+      "name": "@toddle/equals",
+      "type": "function",
+      "arguments": [
+       {
+        "name": "First",
+        "formula": {
+         "path": [
+          "Attributes",
+          "orientation"
+         ],
+         "type": "path"
+        }
+       },
+       {
+        "name": "Second",
+        "formula": {
+         "type": "value",
+         "value": "vertical"
+        }
+       }
+      ],
+      "display_name": "Equals"
+     }
+    },
+    "hui-toggle-group-full-width": {
+     "formula": {
+      "path": [
+       "Attributes",
+       "full-width"
+      ],
+      "type": "path"
+     }
+    }
+   },
+   "children": [
+    "contentSlot"
+   ],
+   "variants": [
+    {
+     "style": {
+      "align-items": "stretch",
+      "flex-direction": "column"
+     },
+     "className": "hui-toggle-group-vertical"
+    },
+    {
+     "style": {
+      "gap": "0.25rem"
+     },
+     "className": "hui-toggle-group-detached"
+    },
+    {
+     "style": {
+      "width": "100%"
+     },
+     "className": "hui-toggle-group-full-width"
+    }
+   ]
+  },
+  "contentSlot": {
+   "type": "slot",
+   "children": []
+  }
+ },
+ "events": [],
+ "formulas": {},
+ "variables": {},
+ "workflows": {},
+ "attributes": {
+  "aria-label": {
+   "name": "aria-label",
+   "testValue": "Display options"
+  },
+  "full-width": {
+   "name": "full-width",
+   "testValue": false
+  },
+  "is-detached": {
+   "name": "is-detached",
+   "testValue": false
+  },
+  "orientation": {
+   "name": "orientation",
+   "testValue": "horizontal"
+  }
+ }
+}
