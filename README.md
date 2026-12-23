@@ -8,6 +8,8 @@ Distributable Nordcraft assets derived from **HeroUI v3.2.9** (Apache-2.0, pin `
 
 - `components/<name>/component.json` — editor-saved component record (source of truth; paste envelopes are regenerated from these + the `nordcraft` skill)
 - `components/<name>/manifest.json` — dependencies, licence, install order, verification level
+- `components/<name>/upstream/` — pinned HeroUI v3.2.9 source for that component: React implementation (`react/`), Tailwind-Variants recipe (`styles-src/`), and component CSS (`styles-css/`), downloaded verbatim from `heroui-inc/heroui` @ tag `v3.2.9` (commit `af303cb…`). Apache-2.0 — see `LICENSE-HEROUI.txt`; these files are reference/adaptation sources, not Nordcraft code.
+- `LICENSE-HEROUI.txt` — upstream Apache-2.0 licence text (notices preserved)
 - `foundations/tokens.json` — the 125-token `--hui-*` Light/Dark theme definitions as exported
 
 ## Assets (19 hero-* components, all L3 — editor-saved, validation clean)
