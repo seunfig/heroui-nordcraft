@@ -12,9 +12,14 @@ Distributable Nordcraft assets derived from **HeroUI v3.2.9** (Apache-2.0, pin `
 - `LICENSE-HEROUI.txt` — upstream Apache-2.0 licence text (notices preserved)
 - `foundations/tokens.json` — the 125-token `--hui-*` Light/Dark theme definitions as exported
 
-## Assets (19 hero-* components, all L3 — editor-saved, validation clean)
+## Assets
 
-hero-avatar · hero-avatar-group · hero-badge · hero-button · hero-button-group · hero-card · hero-chip · hero-close-button · hero-kbd · hero-link · hero-scroll-shadow · hero-separator · hero-skeleton · hero-spinner · hero-surface · hero-toggle-button · hero-toggle-button-group · hero-toolbar · hero-typography
+**L3 — editor-saved in New Rubies (19):** hero-avatar · hero-avatar-group · hero-badge · hero-button · hero-button-group · hero-card · hero-chip · hero-close-button · hero-kbd · hero-link · hero-scroll-shadow · hero-separator · hero-skeleton · hero-spinner · hero-surface · hero-toggle-button · hero-toggle-button-group · hero-toolbar · hero-typography
+
+**Source-only / Discovered (54):** upstream TSX/CSS present under `upstream/`, manifests marked verification `none` — not yet extracted or built in Nordcraft:
+hero-accordion · hero-alert · hero-alert-dialog · hero-autocomplete · hero-breadcrumbs · hero-calendar · hero-checkbox · hero-checkbox-group · hero-color-area · hero-color-field · hero-color-picker · hero-color-slider · hero-color-swatch · hero-color-swatch-picker · hero-combo-box · hero-date-field · hero-date-picker · hero-date-range-picker · hero-description · hero-disclosure · hero-disclosure-group · hero-drawer · hero-dropdown · hero-error-message · hero-field-error · hero-fieldset · hero-form · hero-input · hero-input-group · hero-input-otp · hero-label · hero-list-box · hero-meter · hero-modal · hero-number-field · hero-pagination · hero-popover · hero-progress-bar · hero-progress-circle · hero-radio-group · hero-range-calendar · hero-search-field · hero-select · hero-sheet · hero-slider · hero-switch · hero-table · hero-tabs · hero-tag-group · hero-textarea · hero-textfield · hero-time-field · hero-toast · hero-tooltip
+
+(Together these are the complete free HeroUI v3 web set at the pin: 73 components.)
 
 Plus in-project (not yet registry assets): `app-provider` (sc-provider root + toast provider + Rubies Display `@font-face` ×5 weights via jsDelivr @93c6ab7, OFL-1.1), `HomePage` showcase, action `observeScrollShadow`.
 

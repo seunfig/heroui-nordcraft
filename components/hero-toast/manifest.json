@@ -1,0 +1,70 @@
+{
+  "name": "hero-toast",
+  "version": "0.1.0",
+  "category": "heroUI-v3-derived",
+  "source": {
+    "library": "HeroUI",
+    "platform": "web",
+    "style": "classic",
+    "slug": "toast",
+    "pin": "v3.2.9 (af303cb6fdc7ac1f4a29d5a9ba2daa0e7685af93)",
+    "licence": "Apache-2.0 \u2014 preserve licence/notices, mark modifications (upstream: NextUI Inc.)"
+  },
+  "behaviour": "unclassified \u2014 extraction pending",
+  "requires": {
+    "packages": [],
+    "provider": null,
+    "components": [],
+    "tokens": [
+      "--accent",
+      "--bottom",
+      "--bottom-end",
+      "--bottom-start",
+      "--danger",
+      "--default",
+      "--dir",
+      "--ease-out-fluid",
+      "--ease-smooth",
+      "--front-height",
+      "--gap",
+      "--offset-collapsed",
+      "--offset-expanded",
+      "--placement",
+      "--radius-3xl",
+      "--scale-collapsed",
+      "--scale-factor",
+      "--success",
+      "--toast-ease",
+      "--toast-enter",
+      "--toast-enter-duration",
+      "--toast-exit-duration",
+      "--toast-height",
+      "--toast-height-duration",
+      "--toast-opacity-duration",
+      "--toast-scale",
+      "--toast-translate-duration",
+      "--toast-width",
+      "--toast-y",
+      "--top",
+      "--top-end",
+      "--top-start",
+      "--warning",
+      "--z-index-toast"
+    ],
+    "formulas": [],
+    "actions": []
+  },
+  "install": {
+    "order": "after foundations (--hui-* tokens) and dependencies identified at extraction",
+    "mode": "files (paste envelope regenerated from extracted recipe)",
+    "destination": "components/hero-toast"
+  },
+  "verification": {
+    "level": "none",
+    "editorBuild": "not yet extracted or built in Nordcraft",
+    "date": "2026-12-23",
+    "notes": "Upstream source only (Status: Discovered). No Nordcraft component exists yet."
+  },
+  "deviations": "Not yet extracted \u2014 no adaptations recorded yet",
+  "supersedes": null
+}
